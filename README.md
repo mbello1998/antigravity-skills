@@ -1,16 +1,16 @@
 <p align="center"><img src="assets/banner.svg" alt="Antigravity Skills" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-129-7c3aed?style=for-the-badge">
+  <img src="https://img.shields.io/badge/skills-138-7c3aed?style=for-the-badge">
   <img src="https://img.shields.io/badge/subagents-26-0ea5e9?style=for-the-badge">
-  <img src="https://img.shields.io/badge/plugins-4-22c55e?style=for-the-badge">
+  <img src="https://img.shields.io/badge/plugins-5-22c55e?style=for-the-badge">
   <img src="https://img.shields.io/badge/Antigravity-ready-f59e0b?style=for-the-badge">
   <img src="https://img.shields.io/badge/origem-Claude%20Code-d97757?style=for-the-badge">
 </p>
 
 <h3 align="center">Skills, plugins e subagents do Claude Code convertidos para rodar no Google Antigravity</h3>
 
-<p align="center"><b>129 skills</b> · <b>26 subagents</b> · <b>4 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
+<p align="center"><b>138 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
 
 ---
 
@@ -30,6 +30,7 @@ flowchart LR
   R[antigravity-skills] --> CS[claude-skills<br/>110 skills · 24 agents]
   R --> SP[superpowers<br/>15 skills · hook SessionStart]
   R --> BP[blueprint-studio<br/>4 skills · MCP · 2 agents]
+  R --> MS[motion-studio<br/>9 skills · HyperFrames]
   R --> CM[caveman-mode<br/>regra sempre ligada]
   CS --> RU[rules/AGENTS.md<br/>Claude → Antigravity]
   CS --> MCP[mcp_config.json<br/>context7 · figma · exa · netlify · chrome-devtools]
@@ -81,7 +82,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 | | Categoria | Skills |
 | --- | --- | --- |
 | 🧠 | [Processo e engenharia](#processo-e-engenharia) | 19 |
-| 🎞️ | [Animação e motion](#animacao-e-motion) | 11 |
+| 🎞️ | [Animação e motion](#animacao-e-motion) | 19 |
 | 🎨 | [Design e front-end](#design-e-front-end) | 13 |
 | 🖼️ | [Imagem e arte](#imagem-e-arte) | 6 |
 | 🌐 | [Netlify e deploy](#netlify-e-deploy) | 15 |
@@ -90,7 +91,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 | 🛠️ | [Código e arquitetura](#codigo-e-arquitetura) | 13 |
 | 📄 | [Documentos e dados](#documentos-e-dados) | 6 |
 | 🧩 | [Skills, memória e pesquisa](#skills-memoria-e-pesquisa) | 11 |
-| 🎧 | [Áudio e vídeo](#audio-e-video) | 5 |
+| 🎧 | [Áudio e vídeo](#audio-e-video) | 6 |
 
 <a id="processo-e-engenharia"></a>
 
@@ -347,6 +348,17 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 </details>
 
 <details>
+<summary><b><code>figma</code></b> — Leva o Figma para um vídeo HyperFrames: assets, tokens de marca, componentes e storyboard virando movimento.</summary>
+
+> 💬 **Exemplo:** _"Transforma esse frame do Figma em abertura animada."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and connector-assisted motion. Use when the person asks to use a Figma design, frame, logo or brand in a video; a bare figma.com link is not that ask.
+- 📂 [`plugins/motion-studio/skills/figma/SKILL.md`](plugins/motion-studio/skills/figma/SKILL.md)
+
+</details>
+
+<details>
 <summary><b><code>gsap-core</code></b> — API central do GSAP: to/from/fromTo, easing, stagger, matchMedia.</summary>
 
 > 💬 **Exemplo:** _"Anima a entrada dos cards com stagger."_
@@ -413,6 +425,39 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 </details>
 
 <details>
+<summary><b><code>hyperframes</code></b> — Porta de entrada do HyperFrames: faz, edita, anima e renderiza vídeo a partir de HTML (lançamentos, explainers, clipes, verticais).</summary>
+
+> 💬 **Exemplo:** _"Faz um vídeo vertical de 15 s do lançamento."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.
+- 📂 [`plugins/motion-studio/skills/hyperframes/SKILL.md`](plugins/motion-studio/skills/hyperframes/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>hyperframes-cli</code></b> — CLI do HyperFrames: cria projeto, checa frames, edita timeline, preview, render e histórico.</summary>
+
+> 💬 **Exemplo:** _"Renderiza o projeto em 1080p."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.
+- 📂 [`plugins/motion-studio/skills/hyperframes-cli/SKILL.md`](plugins/motion-studio/skills/hyperframes-cli/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>hyperframes-registry</code></b> — Cerca de 450 blocos prontos e editáveis: transições, títulos, kinetic type, legendas, gráficos, mapas, 3D.</summary>
+
+> 💬 **Exemplo:** _"Coloca uma transição de glitch entre as cenas."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.
+- 📂 [`plugins/motion-studio/skills/hyperframes-registry/SKILL.md`](plugins/motion-studio/skills/hyperframes-registry/SKILL.md)
+
+</details>
+
+<details>
 <summary><b><code>lemo-opuscar</code></b> — Dirige e produz um curta feito inteiro em código, em estilos como óleo ou aquarela.</summary>
 
 > 💬 **Exemplo:** _"Faz um curta em aquarela sobre o pampa."_
@@ -424,6 +469,28 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 </details>
 
 <details>
+<summary><b><code>remotion-to-hyperframes</code></b> — Traz vídeo em código ou filmagem (Remotion, Motion Canvas, Lottie, Three.js, p5.js) para o HyperFrames, conferindo frame a frame.</summary>
+
+> 💬 **Exemplo:** _"Converte meu projeto Remotion para HyperFrames."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Canvas, Lottie, Three.js, p5.js, canvas or plain HTML/CSS animation, or renders from Manim, After Effects or Blender. Use to port, convert, migrate or reuse work made with another tool.
+- 📂 [`plugins/motion-studio/skills/remotion-to-hyperframes/SKILL.md`](plugins/motion-studio/skills/remotion-to-hyperframes/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>reverse-any-video</code></b> — Reconstrói qualquer vídeo como projeto HyperFrames editável, conferido frame a frame contra o original.</summary>
+
+> 💬 **Exemplo:** _"Recria esse vídeo de referência como projeto editável."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video, or 「复刻这个视频」「照着这个视频做一个」.
+- 📂 [`plugins/motion-studio/skills/reverse-any-video/SKILL.md`](plugins/motion-studio/skills/reverse-any-video/SKILL.md)
+
+</details>
+
+<details>
 <summary><b><code>review-animations</code></b> — Revisa código de animação com régua alta de acabamento.</summary>
 
 > 💬 **Exemplo:** _"Revisa as animações dessa página."_
@@ -431,6 +498,28 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [emilkowalski/skills](https://github.com/emilkowalski/skills)
 - 📝 Descrição original: Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.
 - 📂 [`plugins/claude-skills/skills/review-animations/SKILL.md`](plugins/claude-skills/skills/review-animations/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>slideshow</code></b> — Slideshow HyperFrames para apresentar ao vivo: revelações, hotspots, modo apresentador com notas.</summary>
+
+> 💬 **Exemplo:** _"Monta uma apresentação animada do projeto."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by `hyperframes present` - or turn an existing page into one. Use when the person wants a deck or presentation rather than a rendered video.
+- 📂 [`plugins/motion-studio/skills/slideshow/SKILL.md`](plugins/motion-studio/skills/slideshow/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>style-sampling</code></b> — Novo episódio num estilo de vídeo já provado: Collage, Finance, Science, 3D Brand, True Crime Explainer.</summary>
+
+> 💬 **Exemplo:** _"Faz um explainer estilo Finance sobre juros compostos."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for "an episode of", "in the style of", "sample this style", 「用这个风格做一集」. One video to copy is reverse-any-video.
+- 📂 [`plugins/motion-studio/skills/style-sampling/SKILL.md`](plugins/motion-studio/skills/style-sampling/SKILL.md)
 
 </details>
 
@@ -1563,6 +1652,17 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📦 Plugin: `claude-skills` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
 - 📝 Descrição original: Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the 
 - 📂 [`plugins/claude-skills/skills/captions-overlay/SKILL.md`](plugins/claude-skills/skills/captions-overlay/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>media-use</code></b> — Consegue ou cria qualquer mídia para o vídeo: música, efeitos, imagens, ícones, locução, avatar, recortes, color grade.</summary>
+
+> 💬 **Exemplo:** _"Arruma uma trilha e uma locução para esse vídeo."_
+
+- 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- 📝 Descrição original: Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be stylized or hidden.
+- 📂 [`plugins/motion-studio/skills/media-use/SKILL.md`](plugins/motion-studio/skills/media-use/SKILL.md)
 
 </details>
 

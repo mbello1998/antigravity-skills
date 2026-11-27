@@ -96,10 +96,12 @@ Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
 If the user wants to proceed, you can install the skill for them:
 
 ```bash
-npx skills add <owner/repo@skill> -g -y
+npx skills add <owner/repo@skill> -a antigravity -g -y --copy
 ```
 
 The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
+
+**Antigravity:** always pass `-a antigravity`. Without it the CLI installs for whatever agent it detects (often Claude Code, into `~/.claude/skills`), and Antigravity never sees the skill. With `-a antigravity -g` the skill lands in `~/.gemini/config/skills/<name>/`; without `-g` it lands in the project's `.agents/skills/`. Use `--copy` on Windows, where symlinks often fail. To install for both Antigravity and Claude Code at once, use `-a antigravity,claude-code`. The skill is available from the next turn; check with `ls ~/.gemini/config/skills`. Before installing, check that no skill with the same name already exists in `~/.gemini/config/plugins/*/skills/`, because a duplicate name is dropped silently.
 
 ## Common Skill Categories
 

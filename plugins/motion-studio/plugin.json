@@ -1,0 +1,10 @@
+{
+  "name": "motion-studio",
+  "displayName": "Motion Studio (HyperFrames)",
+  "version": "1.0.0",
+  "description": "Video made in code with HyperFrames (HTML rendered to video): blocks, media, slideshows, reverse any video, Figma and Remotion import. Converted from Claude Code skills.",
+  "suggestedPrompts": [
+    "Make a 15 second vertical launch video with HyperFrames",
+    "Rebuild this video file as an editable HyperFrames project"
+  ]
+}

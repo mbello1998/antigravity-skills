@@ -56,6 +56,7 @@ Tudo aqui foi convertido do Claude Code para o Antigravity. O texto das skills �
 | `emil-design-eng` | `claude-skills` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
 | `exa-agent` | `claude-skills` | [exa (Exa Labs)](https://github.com/anthropics/claude-plugins-official) | MIT |
 | `executing-plans` | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
+| `figma` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `find-skills` | `claude-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | MIT |
 | `finishing-a-development-branch` | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
 | `frontend-design` | `claude-skills` | [frontend-design (Anthropic)](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 |
@@ -70,11 +71,15 @@ Tudo aqui foi convertido do Claude Code para o Antigravity. O texto das skills �
 | `gsap-timeline` | `claude-skills` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT |
 | `headroom` | `claude-skills` | headroom | MIT |
 | `headroom-peek` | `claude-skills` | headroom | MIT |
+| `hyperframes` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
+| `hyperframes-cli` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
+| `hyperframes-registry` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `impeccable` | `claude-skills` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
 | `investigate-first` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
 | `karpathy-guidelines` | `claude-skills` | karpathy-guidelines | MIT (frontmatter) |
 | `lean-build` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
 | `lemo-opuscar` | `claude-skills` | [lemo-opuscar (lemolab)](https://github.com/lemomo-ai/lemo-opuscar) | MIT AND CC-BY-NC-4.0 |
+| `media-use` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `megacave` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
 | `memory-leak-debugging` | `claude-skills` | [chrome-devtools-mcp (Google)](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Apache-2.0 |
 | `migration` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
@@ -101,15 +106,19 @@ Tudo aqui foi convertido do Claude Code para o Antigravity. O texto das skills �
 | `playground` | `claude-skills` | [playground (Anthropic)](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 |
 | `pptx` | `claude-skills` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | `receiving-code-review` | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
+| `remotion-to-hyperframes` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `requesting-code-review` | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
+| `reverse-any-video` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `review-animations` | `claude-skills` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
 | `safe-refactor` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
 | `search` | `claude-skills` | [exa (Exa Labs)](https://github.com/anthropics/claude-plugins-official) | MIT |
 | `skill-creator` | `claude-skills` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
+| `slideshow` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `start` | `blueprint-studio` | [Blueprint Studio](https://blueprintstudio.ai) | MIT |
 | `static-site-structure` | `claude-skills` | [autoral (mbello1998)](https://github.com/mbello1998) | MIT |
 | `structured-memory` | `claude-skills` | claude-memory plugin | MIT |
 | `style-gym` | `blueprint-studio` | [Blueprint Studio](https://blueprintstudio.ai) | MIT |
+| `style-sampling` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `subagent-driven-development` | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
 | `superdesign` | `claude-skills` | [superdesign](https://superdesign.dev) | MIT |
 | `surgical-patch` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
@@ -174,7 +183,20 @@ Existem na minha instalação, mas não podem ser redistribuídas publicamente (
 | `page-transition-animation` | origem/licença não identificada |
 | `particle-system` | origem/licença não identificada |
 | `plan-screen` | origem/licença não identificada |
-| `remotion-best-practices` | repositório de origem sem licença |
+| `remotion-best-practices` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-captions` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-create` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-docs` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-elements` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-interactivity` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-license` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-maps` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-markup` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-multimedia` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-render` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-saas` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-studio` | remotion-dev/skills sem licença (fica só local) |
+| `remotion-upgrade` | remotion-dev/skills sem licença (fica só local) |
 | `shader-glsl` | origem/licença não identificada |
 | `svg-animation` | origem/licença não identificada |
 | `threejs-animation` | origem/licença não identificada |

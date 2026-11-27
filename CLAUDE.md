@@ -7,6 +7,7 @@ Repositório público com skills, plugins e subagents do Claude Code convertidos
 - `plugins/superpowers/` — obra/superpowers 7.0.2 com o manifesto oficial do Antigravity + hook `SessionStart` em Node (`hooks/session-start.js`) que injeta `using-superpowers`.
 - `plugins/blueprint-studio/` — 4 skills, 2 subagents (`blueprint-*`), MCP `blueprint-studio-asset-generator`.
 - `plugins/caveman-mode/` — regra always-on oficial do caveman (`src/rules/caveman-activate.md`).
+- `plugins/motion-studio/` — 9 skills HyperFrames (heygen-com/hyperframes, Apache-2.0) + `rules/AGENTS.md`. As 14 `remotion-*` ficam só na instalação local (remotion-dev/skills sem licença).
 - `README.md` e `NOTICE.md` são gerados por `.build/build_repo.py` + `.build/make_readme.py` (pasta local, fora do git: tem caminhos da máquina); `assets/banner.svg` é o banner animado.
 
 ## Regras
@@ -17,3 +18,4 @@ Repositório público com skills, plugins e subagents do Claude Code convertidos
 
 ## Histórico
 - 27/11/2026 — v1.0.0: primeira publicação. 129 skills, 26 subagents, 4 plugins. 42 skills deixadas de fora por licença (ver NOTICE.md).
+- 27/11/2026 — v1.1.0: plugin `motion-studio` (HyperFrames), `find-skills` instala no Antigravity (`-a antigravity -g --copy`). 138 skills, 5 plugins. Memória pessoal fica fora do repo (plugin local `claude-memory-bridge`, não publicado).
