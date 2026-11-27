@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="Antigravity Skills" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-141-7c3aed?style=for-the-badge">
+  <img src="https://img.shields.io/badge/skills-142-7c3aed?style=for-the-badge">
   <img src="https://img.shields.io/badge/subagents-26-0ea5e9?style=for-the-badge">
   <img src="https://img.shields.io/badge/plugins-5-22c55e?style=for-the-badge">
   <img src="https://img.shields.io/badge/Antigravity-ready-f59e0b?style=for-the-badge">
@@ -13,7 +13,7 @@
 
 <p align="center">Criado por <a href="https://github.com/mbello1998"><b>SKL Developers</b></a></p>
 
-<p align="center"><b>141 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
+<p align="center"><b>142 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
 
 ---
 
@@ -30,7 +30,7 @@ Este repositório reúne as skills que eu uso no **Claude Code**, já convertida
 
 ```mermaid
 flowchart LR
-  R[antigravity-skills] --> CS[claude-skills<br/>113 skills · 24 agents]
+  R[antigravity-skills] --> CS[claude-skills<br/>114 skills · 24 agents]
   R --> SP[superpowers<br/>15 skills · hook SessionStart]
   R --> BP[blueprint-studio<br/>4 skills · MCP · 2 agents]
   R --> MS[motion-studio<br/>9 skills · HyperFrames]
@@ -87,7 +87,7 @@ No Windows também dá para usar `.\install.ps1 --group audio-video`; no macOS/L
 | --- | --- | --- | --- |
 | 🧠 | `processo` | 19 | — |
 | 🎞️ | `animacao` | 22 | `remotion` |
-| 🎨 | `design` | 13 | `web-design-guidelines`, `screen-flow`, `extract-ds` |
+| 🎨 | `design` | 14 | `web-design-guidelines`, `screen-flow`, `extract-ds` |
 | 🖼️ | `imagem` | 6 | — |
 | 🌐 | `netlify` | 15 | — |
 | 🔍 | `navegador` | 7 | — |
@@ -127,7 +127,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 | --- | --- | --- |
 | 🧠 | [Processo e engenharia](#processo-e-engenharia) | 19 |
 | 🎞️ | [Animação e motion](#animacao-e-motion) | 22 |
-| 🎨 | [Design e front-end](#design-e-front-end) | 13 |
+| 🎨 | [Design e front-end](#design-e-front-end) | 14 |
 | 🖼️ | [Imagem e arte](#imagem-e-arte) | 6 |
 | 🌐 | [Netlify e deploy](#netlify-e-deploy) | 15 |
 | 🔍 | [Navegador e debug web](#navegador-e-debug-web) | 7 |
@@ -625,6 +625,17 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [emilkowalski/skills](https://github.com/emilkowalski/skills)
 - 📝 Descrição original: Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a "Demo data / Worst case" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to "try the worst case". For visual design critique use emil-design-eng; for motion use review-animations.
 - 📂 [`plugins/claude-skills/skills/break-ui/SKILL.md`](plugins/claude-skills/skills/break-ui/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>contrato-de-estilo</code></b> — Padrão de entrega de design: tokens, componentes e loop de screenshots com notas até 8+, em qualquer site ou app.</summary>
+
+> 💬 **Exemplo:** _"Aplica o contrato de estilo nessa tela."_
+
+- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
+- 📝 Descrição original: Contrato de estilo para melhorar o design de qualquer interface — site, app web, app mobile ou programa desktop — sem quebrar o que funciona. Mapeia o sistema visual atual, extrai tokens, corrige componentes e telas, e só entrega depois de um loop de screenshots antes/depois com notas 1–10 até tudo ficar 8+. Use SEMPRE ao terminar qualquer trabalho que mexa em interface (tela, página, componente, estilo) em qualquer projeto, antes de declarar pronto. Use também quando o usuário pedir "melhora o design", "deixa mais bonito", "dá um upgrade visual", "aplica o contrato de estilo" ou invocar /cont
+- 📂 [`plugins/claude-skills/skills/contrato-de-estilo/SKILL.md`](plugins/claude-skills/skills/contrato-de-estilo/SKILL.md)
 
 </details>
 

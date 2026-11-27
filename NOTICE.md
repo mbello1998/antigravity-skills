@@ -46,6 +46,7 @@ Tudo aqui foi convertido do Claude Code para o Antigravity. O texto das skills Ã
 | `chrome-devtools-cli` | `claude-skills` | [chrome-devtools-mcp (Google)](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Apache-2.0 |
 | `claude-animation` | `claude-skills` | [claude-animation](https://github.com/buildwithhanif/claude-animation-skill) | MIT |
 | `claude-automation-recommender` | `claude-skills` | [claude-code-setup (Anthropic)](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 |
+| `contrato-de-estilo` | `claude-skills` | [autoral (mbello1998)](https://github.com/mbello1998) | MIT |
 | `cookie-debugging` | `claude-skills` | [chrome-devtools-mcp (Google)](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Apache-2.0 |
 | `debug-optimize-lcp` | `claude-skills` | [chrome-devtools-mcp (Google)](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Apache-2.0 |
 | `design` | `claude-skills` | claudekit design | MIT (frontmatter) |

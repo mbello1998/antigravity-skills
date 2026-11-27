@@ -67,6 +67,7 @@
    "skills": [
     "apple-design",
     "break-ui",
+    "contrato-de-estilo",
     "design",
     "design-mobile-apps",
     "emil-design-eng",
@@ -456,6 +457,11 @@
    "plugin": "claude-skills",
    "group": "skills-memoria",
    "summary": "Analisa o código e recomenda automações: hooks, subagents, skills, MCP."
+  },
+  "contrato-de-estilo": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Padrão de entrega de design: tokens, componentes e loop de screenshots com notas até 8+, em qualquer site ou app."
   },
   "cookie-debugging": {
    "plugin": "claude-skills",
