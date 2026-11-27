@@ -1,0 +1,1091 @@
+{
+ "version": 1,
+ "groups": {
+  "processo": {
+   "emoji": "🧠",
+   "title": "Processo e engenharia",
+   "about": "Como o agente pensa, planeja, depura e entrega",
+   "skills": [
+    "adhd",
+    "git-guardrails",
+    "grill-me",
+    "grilling",
+    "karpathy-guidelines",
+    "brainstorming",
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans"
+   ],
+   "extras": []
+  },
+  "animacao": {
+   "emoji": "🎞️",
+   "title": "Animação e motion",
+   "about": "GSAP, animação de UI, vídeo e filmes feitos em código",
+   "skills": [
+    "animate",
+    "animate-expo",
+    "claude-animation",
+    "gsap-core",
+    "gsap-performance",
+    "gsap-plugins",
+    "gsap-react",
+    "gsap-scrolltrigger",
+    "gsap-timeline",
+    "lemo-opuscar",
+    "lottie-animation",
+    "page-transition-animation",
+    "review-animations",
+    "svg-animation",
+    "figma",
+    "hyperframes",
+    "hyperframes-cli",
+    "hyperframes-registry",
+    "remotion-to-hyperframes",
+    "reverse-any-video",
+    "slideshow",
+    "style-sampling"
+   ],
+   "extras": [
+    "remotion"
+   ]
+  },
+  "design": {
+   "emoji": "🎨",
+   "title": "Design e front-end",
+   "about": "Direção visual, crítica de UI, design systems e mobile",
+   "skills": [
+    "apple-design",
+    "break-ui",
+    "design",
+    "design-mobile-apps",
+    "emil-design-eng",
+    "frontend-design",
+    "impeccable",
+    "mobile-native",
+    "pick-ui-library",
+    "playground",
+    "static-site-structure",
+    "superdesign",
+    "theme-factory"
+   ],
+   "extras": [
+    "web-design-guidelines",
+    "screen-flow",
+    "extract-ds"
+   ]
+  },
+  "imagem": {
+   "emoji": "🖼️",
+   "title": "Imagem e arte",
+   "about": "Geração de imagens, arte generativa e assets de marca",
+   "skills": [
+    "asset-generator",
+    "brand-manager",
+    "start",
+    "style-gym",
+    "algorithmic-art",
+    "canvas-design"
+   ],
+   "extras": []
+  },
+  "netlify": {
+   "emoji": "🌐",
+   "title": "Netlify e deploy",
+   "about": "Funções, banco, formulários, cache e deploy na Netlify",
+   "skills": [
+    "netlify-access-control",
+    "netlify-agent-runner",
+    "netlify-ai-gateway",
+    "netlify-blobs",
+    "netlify-caching",
+    "netlify-config",
+    "netlify-database",
+    "netlify-deploy",
+    "netlify-edge-functions",
+    "netlify-forms",
+    "netlify-frameworks",
+    "netlify-functions",
+    "netlify-identity",
+    "netlify-image-cdn",
+    "netlify-mcp-servers"
+   ],
+   "extras": []
+  },
+  "navegador": {
+   "emoji": "🔍",
+   "title": "Navegador e debug web",
+   "about": "Chrome DevTools: performance, acessibilidade, cookies, memória",
+   "skills": [
+    "a11y-debugging",
+    "chrome-devtools",
+    "chrome-devtools-cli",
+    "cookie-debugging",
+    "debug-optimize-lcp",
+    "memory-leak-debugging",
+    "troubleshooting"
+   ],
+   "extras": []
+  },
+  "caveman": {
+   "emoji": "🪨",
+   "title": "Caveman (economia de tokens)",
+   "about": "Respostas curtas, commits, review e subagents enxutos",
+   "skills": [
+    "cavecrew",
+    "caveman",
+    "caveman-commit",
+    "caveman-compress",
+    "caveman-discover",
+    "caveman-evidence-review",
+    "caveman-explore",
+    "caveman-help",
+    "caveman-init",
+    "caveman-learn",
+    "caveman-manage",
+    "caveman-optimize",
+    "caveman-review",
+    "caveman-setup",
+    "caveman-stats",
+    "investigate-first",
+    "lean-build",
+    "megacave",
+    "migration",
+    "safe-refactor",
+    "surgical-patch",
+    "ultracave",
+    "verify-and-stop"
+   ],
+   "extras": []
+  },
+  "codigo": {
+   "emoji": "🛠️",
+   "title": "Código e arquitetura",
+   "about": "Auditoria de codebase, React, MCP, refatoração segura",
+   "skills": [
+    "agent-sdk-new-app",
+    "build-mcp-app",
+    "build-mcp-server",
+    "build-mcpb",
+    "cartographer",
+    "cartographer-audit",
+    "cartographer-map",
+    "omniout",
+    "omniout-add-fallback",
+    "vercel-composition-patterns",
+    "vercel-react-best-practices",
+    "webapp-testing",
+    "write-swift"
+   ],
+   "extras": []
+  },
+  "documentos": {
+   "emoji": "📄",
+   "title": "Documentos e dados",
+   "about": "Word, PDF, PowerPoint, Excel e arquivos grandes",
+   "skills": [
+    "docx",
+    "headroom",
+    "headroom-peek",
+    "pdf",
+    "pptx",
+    "xlsx"
+   ],
+   "extras": []
+  },
+  "skills-memoria": {
+   "emoji": "🧩",
+   "title": "Skills, memória e pesquisa",
+   "about": "Criar skills, guardar preferências, pesquisar na web",
+   "skills": [
+    "agent-reach",
+    "claude-automation-recommender",
+    "exa-agent",
+    "find-skills",
+    "search",
+    "skill-creator",
+    "structured-memory",
+    "task-observer",
+    "task-observer-learn",
+    "task-observer-preferences",
+    "writing-skills"
+   ],
+   "extras": [
+    "better-portuguese"
+   ]
+  },
+  "audio-video": {
+   "emoji": "🎧",
+   "title": "Áudio e vídeo",
+   "about": "Corte, transcrição, legendas e tratamento de áudio",
+   "skills": [
+    "audio-editing",
+    "auto-editor",
+    "auto-editor-transcribe",
+    "captions-overlay",
+    "video-motion-graphics",
+    "media-use"
+   ],
+   "extras": [
+    "video-trimming"
+   ]
+  }
+ },
+ "skills": {
+  "asset-generator": {
+   "plugin": "blueprint-studio",
+   "group": "imagem",
+   "summary": "Gera e edita imagens, ícones, logos, banners e mockups no estilo da sua marca, via MCP do Blueprint Studio."
+  },
+  "brand-manager": {
+   "plugin": "blueprint-studio",
+   "group": "imagem",
+   "summary": "Configura a marca no Blueprint Studio a partir do site: cores, logos, tom e Styles."
+  },
+  "start": {
+   "plugin": "blueprint-studio",
+   "group": "imagem",
+   "summary": "Primeiro uso guiado do Blueprint Studio: mostra o saldo grátis e faz a primeira imagem."
+  },
+  "style-gym": {
+   "plugin": "blueprint-studio",
+   "group": "imagem",
+   "summary": "Desenvolve e avalia Styles reutilizáveis contra briefs e referências reais."
+  },
+  "a11y-debugging": {
+   "plugin": "claude-skills",
+   "group": "navegador",
+   "summary": "Audita acessibilidade no Chrome: HTML semântico, ARIA, foco, contraste."
+  },
+  "adhd": {
+   "plugin": "claude-skills",
+   "group": "processo",
+   "summary": "Ideação divergente: abre vários ramos com \"molduras\" mentais diferentes e compara."
+  },
+  "agent-reach": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Lê conteúdo de várias plataformas: YouTube, Reddit, X, GitHub, LinkedIn."
+  },
+  "agent-sdk-new-app": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Cria e configura um app novo com o Claude Agent SDK."
+  },
+  "algorithmic-art": {
+   "plugin": "claude-skills",
+   "group": "imagem",
+   "summary": "Arte generativa com p5.js, aleatoriedade com seed e parâmetros interativos."
+  },
+  "animate": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Constrói uma animação do zero decidindo na ordem certa: se anima, por quê, curva, duração, saída."
+  },
+  "animate-expo": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Animação em React Native/Expo com as decisões certas de thread e física."
+  },
+  "apple-design": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "O jeito Apple de interface e movimento físico, traduzido para a web."
+  },
+  "audio-editing": {
+   "plugin": "claude-skills",
+   "group": "audio-video",
+   "summary": "Pós-produção de áudio: normalização, compressão, EQ e redução de ruído."
+  },
+  "auto-editor": {
+   "plugin": "claude-skills",
+   "group": "audio-video",
+   "summary": "Corta silêncio e partes paradas de vídeo/áudio com auto-editor."
+  },
+  "auto-editor-transcribe": {
+   "plugin": "claude-skills",
+   "group": "audio-video",
+   "summary": "Transcreve e corta vídeo pelo que é falado."
+  },
+  "break-ui": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Tenta quebrar a UI com dados de pior caso: nomes enormes, campos vazios, contagens gigantes."
+  },
+  "build-mcp-app": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Adiciona UI interativa (widgets) a um servidor MCP."
+  },
+  "build-mcp-server": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Cria um servidor MCP que expõe uma API como ferramentas."
+  },
+  "build-mcpb": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Empacota um servidor MCP local em bundle MCPB para distribuir."
+  },
+  "canvas-design": {
+   "plugin": "claude-skills",
+   "group": "imagem",
+   "summary": "Cria pôsteres e peças visuais em PNG/PDF a partir de uma filosofia de design."
+  },
+  "captions-overlay": {
+   "plugin": "claude-skills",
+   "group": "audio-video",
+   "summary": "Legendas como camada por cima do vídeo no HyperFrames."
+  },
+  "cartographer": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Mapeia e audita codebases grandes por segmento, com revisores especialistas."
+  },
+  "cartographer-audit": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Auditoria completa: grafo, segmentos, revisão, síntese e correção opcional."
+  },
+  "cartographer-map": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Só o grafo de dependências e diagramas Mermaid, sem custo de revisão."
+  },
+  "cavecrew": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Quando delegar para os subagents caveman: investigar, editar 1-2 arquivos ou revisar diff."
+  },
+  "caveman": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Voz caveman: resposta primeiro, sem enrolação, todo fato técnico mantido."
+  },
+  "caveman-commit": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Mensagem de commit Conventional Commits só com a intenção."
+  },
+  "caveman-compress": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Comprime arquivos de memória (CLAUDE.md, todo) em formato caveman, com backup."
+  },
+  "caveman-discover": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Acha e rotula cada fluxo de LLM do repo para o Caveman Cloud."
+  },
+  "caveman-evidence-review": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Leitura das evidências do Caveman Cloud: custo, latência, erros, economia."
+  },
+  "caveman-explore": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Explorador read-only para se orientar num repo desconhecido."
+  },
+  "caveman-help": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Cartão de referência dos modos e comandos caveman."
+  },
+  "caveman-init": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Instala a regra caveman sempre ligada no repo para todos os agentes."
+  },
+  "caveman-learn": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Age sobre um relatório de gasto de tokens, aplicando correções com consentimento."
+  },
+  "caveman-manage": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Ciclo de vida de experimentos do Caveman Cloud, bloqueando execução insegura."
+  },
+  "caveman-optimize": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Transforma uma observação de otimização em candidato com baseline pareado."
+  },
+  "caveman-review": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Code review comprimido: uma linha por achado, com local, problema e correção."
+  },
+  "caveman-setup": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Passa as chamadas de LLM do repo pelo gateway do Caveman Cloud para medir."
+  },
+  "caveman-stats": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Mostra uso de tokens e atribuição de modo da sessão."
+  },
+  "chrome-devtools": {
+   "plugin": "claude-skills",
+   "group": "navegador",
+   "summary": "Depuração e automação do navegador via MCP do Chrome DevTools."
+  },
+  "chrome-devtools-cli": {
+   "plugin": "claude-skills",
+   "group": "navegador",
+   "summary": "Scripts de shell que automatizam o Chrome via CLI do DevTools."
+  },
+  "claude-animation": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Animações 2D com cara de desenho à mão, feitas só em JavaScript."
+  },
+  "claude-automation-recommender": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Analisa o código e recomenda automações: hooks, subagents, skills, MCP."
+  },
+  "cookie-debugging": {
+   "plugin": "claude-skills",
+   "group": "navegador",
+   "summary": "Inspeciona cookies, sessão, autenticação e consentimento no Chrome."
+  },
+  "debug-optimize-lcp": {
+   "plugin": "claude-skills",
+   "group": "navegador",
+   "summary": "Depura e melhora o Largest Contentful Paint (LCP)."
+  },
+  "design": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Identidade de marca, tokens, logos, banners, ícones, slides e posts para redes."
+  },
+  "design-mobile-apps": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Desenha telas mobile no Sleek e implementa em React Native ou HTML."
+  },
+  "docx": {
+   "plugin": "claude-skills",
+   "group": "documentos",
+   "summary": "Cria, lê e edita documentos Word (.docx)."
+  },
+  "emil-design-eng": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Filosofia de Emil Kowalski: polimento de UI, componentes e detalhes invisíveis."
+  },
+  "exa-agent": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Pesquisa web em várias etapas com o Exa Agent: listas, enriquecimento, saída estruturada."
+  },
+  "find-skills": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Procura e instala skills novas quando você pergunta \"tem skill para isso?\"."
+  },
+  "frontend-design": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Direção visual marcante e intencional, fugindo do visual genérico de template."
+  },
+  "git-guardrails": {
+   "plugin": "claude-skills",
+   "group": "processo",
+   "summary": "Instala um hook que bloqueia git push, reset --hard, clean -f e branch -D."
+  },
+  "grill-me": {
+   "plugin": "claude-skills",
+   "group": "processo",
+   "summary": "Entrevista implacável para afiar um plano ou design."
+  },
+  "grilling": {
+   "plugin": "claude-skills",
+   "group": "processo",
+   "summary": "Questiona sem dó um plano, decisão ou ideia para testar o raciocínio."
+  },
+  "gsap-core": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "API central do GSAP: to/from/fromTo, easing, stagger, matchMedia."
+  },
+  "gsap-performance": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Performance no GSAP: transforms, sem layout thrashing, will-change."
+  },
+  "gsap-plugins": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Plugins do GSAP: Flip, Draggable, SplitText, ScrollSmoother e outros."
+  },
+  "gsap-react": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "GSAP em React/Next: useGSAP, refs, context e limpeza."
+  },
+  "gsap-scrolltrigger": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "ScrollTrigger: animação ligada ao scroll, pin, scrub, parallax."
+  },
+  "gsap-timeline": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Timelines do GSAP: sequência, posição, aninhamento e controle."
+  },
+  "headroom": {
+   "plugin": "claude-skills",
+   "group": "documentos",
+   "summary": "Trabalha com arquivos grandes demais para ler inteiros: logs, JSON, specs longas."
+  },
+  "headroom-peek": {
+   "plugin": "claude-skills",
+   "group": "documentos",
+   "summary": "Gera um sumário do arquivo grande para ler só as partes necessárias."
+  },
+  "impeccable": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Desenha, critica, audita e dá polimento em front-end, com engine de detecção."
+  },
+  "investigate-first": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Diagnostica falhas ambíguas com evidência antes de editar."
+  },
+  "karpathy-guidelines": {
+   "plugin": "claude-skills",
+   "group": "processo",
+   "summary": "Diretrizes para evitar erros comuns de LLM: menos complexidade, mudança cirúrgica."
+  },
+  "lean-build": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Constrói features com risco de exagero: reuso do repo e escopo rígido."
+  },
+  "lemo-opuscar": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Dirige e produz um curta feito inteiro em código, em estilos como óleo ou aquarela."
+  },
+  "lottie-animation": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Coloca e controla animações Lottie: play no scroll, hover, sincronia com o estado."
+  },
+  "megacave": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Caveman em chinês clássico: o mínimo de caracteres."
+  },
+  "memory-leak-debugging": {
+   "plugin": "claude-skills",
+   "group": "navegador",
+   "summary": "Diagnostica vazamento de memória em JS/Node com heap snapshots."
+  },
+  "migration": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Migrações reversíveis e compatíveis: schema, dados, API, dependências."
+  },
+  "mobile-native": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Ajustes de CSS e meta tags que fazem o site parecer app instalado no celular."
+  },
+  "netlify-access-control": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Escolhe a proteção certa do site: senha, visibilidade, SSO ou login."
+  },
+  "netlify-agent-runner": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Roda tarefas de agente de IA remotamente na Netlify."
+  },
+  "netlify-ai-gateway": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Chama OpenAI, Claude, Gemini e outros pelo AI Gateway da Netlify."
+  },
+  "netlify-blobs": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Guarda arquivos e objetos com @netlify/blobs."
+  },
+  "netlify-caching": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Cache de respostas no CDN da Netlify."
+  },
+  "netlify-config": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "netlify.toml, _redirects e _headers: build e rotas."
+  },
+  "netlify-database": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Postgres sem configuração com @netlify/database."
+  },
+  "netlify-deploy": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Deploy contínuo, netlify deploy e configuração de sites."
+  },
+  "netlify-edge-functions": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Edge Functions em Deno na borda da rede."
+  },
+  "netlify-forms": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Formulários sem servidor com filtro de spam e notificação."
+  },
+  "netlify-frameworks": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Configura frameworks (Astro, Next...) com SSR e emulação local."
+  },
+  "netlify-functions": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Funções serverless em TS/JS/Go: APIs, cron, background."
+  },
+  "netlify-identity": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Login de usuários com @netlify/identity e OAuth."
+  },
+  "netlify-image-cdn": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Redimensiona e converte imagens sob demanda no CDN."
+  },
+  "netlify-mcp-servers": {
+   "plugin": "claude-skills",
+   "group": "netlify",
+   "summary": "Cria, publica e protege servidores MCP na Netlify."
+  },
+  "omniout": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Retries, timeouts, rate limit e fallback para apps que chamam LLM."
+  },
+  "omniout-add-fallback": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Adiciona retries, timeout e fallback de modelo nas chamadas de LLM."
+  },
+  "page-transition-animation": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Transições entre páginas: View Transitions, Barba, cortinas e morph de elemento compartilhado."
+  },
+  "pdf": {
+   "plugin": "claude-skills",
+   "group": "documentos",
+   "summary": "Lê, extrai, junta, divide, preenche e gera PDFs."
+  },
+  "pick-ui-library": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Escolhe a biblioteca certa para cada tarefa de front de uma lista curada."
+  },
+  "playground": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Cria playgrounds HTML interativos com controles e preview ao vivo."
+  },
+  "pptx": {
+   "plugin": "claude-skills",
+   "group": "documentos",
+   "summary": "Cria e edita apresentações PowerPoint."
+  },
+  "review-animations": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Revisa código de animação com régua alta de acabamento."
+  },
+  "safe-refactor": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Reestrutura código preservando o comportamento, com verificação antes e depois."
+  },
+  "search": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Pesquisa profunda com Exa: leads, revisão de literatura, concorrência."
+  },
+  "skill-creator": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Cria, melhora e mede o desempenho de skills."
+  },
+  "static-site-structure": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Boas práticas para sites estáticos: CSS e JS fora do HTML, pastas, tokens."
+  },
+  "structured-memory": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Configura memória estruturada entre sessões no projeto."
+  },
+  "superdesign": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Desenha UI, slides e gráficos no canvas do Superdesign."
+  },
+  "surgical-patch": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Corrige bugs na camada mais estreita possível, com prova de regressão."
+  },
+  "svg-animation": {
+   "plugin": "claude-skills",
+   "group": "animacao",
+   "summary": "Anima SVG: desenho de traço, morph de path, ícones animados, com GSAP ou CSS."
+  },
+  "task-observer": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Quando você corrige o agente, grava a preferência para as próximas sessões."
+  },
+  "task-observer-learn": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Salva uma preferência de trabalho nos arquivos de instrução."
+  },
+  "task-observer-preferences": {
+   "plugin": "claude-skills",
+   "group": "skills-memoria",
+   "summary": "Mostra e organiza as preferências salvas."
+  },
+  "theme-factory": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "10 temas prontos para estilizar slides, docs e landing pages."
+  },
+  "troubleshooting": {
+   "plugin": "claude-skills",
+   "group": "navegador",
+   "summary": "Resolve problemas de conexão do MCP do Chrome DevTools."
+  },
+  "ultracave": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Caveman no máximo: fragmentos, cada fato uma vez."
+  },
+  "vercel-composition-patterns": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Padrões de composição React que escalam, sem explosão de props booleanas."
+  },
+  "vercel-react-best-practices": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Performance em React/Next segundo a Vercel."
+  },
+  "verify-and-stop": {
+   "plugin": "claude-skills",
+   "group": "caveman",
+   "summary": "Prova que o trabalho atende aos critérios sem aumentar o escopo."
+  },
+  "video-motion-graphics": {
+   "plugin": "claude-skills",
+   "group": "audio-video",
+   "summary": "Motion graphics: títulos, explainers, composições estilo After Effects."
+  },
+  "webapp-testing": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Testa apps web locais com Playwright: prints, logs, fluxos."
+  },
+  "write-swift": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Swift moderno: value types, Swift 6, concorrência segura."
+  },
+  "xlsx": {
+   "plugin": "claude-skills",
+   "group": "documentos",
+   "summary": "Abre, edita, cria e corrige planilhas Excel."
+  },
+  "figma": {
+   "plugin": "motion-studio",
+   "group": "animacao",
+   "summary": "Leva o Figma para um vídeo HyperFrames: assets, tokens de marca, componentes e storyboard virando movimento."
+  },
+  "hyperframes": {
+   "plugin": "motion-studio",
+   "group": "animacao",
+   "summary": "Porta de entrada do HyperFrames: faz, edita, anima e renderiza vídeo a partir de HTML (lançamentos, explainers, clipes, verticais)."
+  },
+  "hyperframes-cli": {
+   "plugin": "motion-studio",
+   "group": "animacao",
+   "summary": "CLI do HyperFrames: cria projeto, checa frames, edita timeline, preview, render e histórico."
+  },
+  "hyperframes-registry": {
+   "plugin": "motion-studio",
+   "group": "animacao",
+   "summary": "Cerca de 450 blocos prontos e editáveis: transições, títulos, kinetic type, legendas, gráficos, mapas, 3D."
+  },
+  "media-use": {
+   "plugin": "motion-studio",
+   "group": "audio-video",
+   "summary": "Consegue ou cria qualquer mídia para o vídeo: música, efeitos, imagens, ícones, locução, avatar, recortes, color grade."
+  },
+  "remotion-to-hyperframes": {
+   "plugin": "motion-studio",
+   "group": "animacao",
+   "summary": "Traz vídeo em código ou filmagem (Remotion, Motion Canvas, Lottie, Three.js, p5.js) para o HyperFrames, conferindo frame a frame."
+  },
+  "reverse-any-video": {
+   "plugin": "motion-studio",
+   "group": "animacao",
+   "summary": "Reconstrói qualquer vídeo como projeto HyperFrames editável, conferido frame a frame contra o original."
+  },
+  "slideshow": {
+   "plugin": "motion-studio",
+   "group": "animacao",
+   "summary": "Slideshow HyperFrames para apresentar ao vivo: revelações, hotspots, modo apresentador com notas."
+  },
+  "style-sampling": {
+   "plugin": "motion-studio",
+   "group": "animacao",
+   "summary": "Novo episódio num estilo de vídeo já provado: Collage, Finance, Science, 3D Brand, True Crime Explainer."
+  },
+  "brainstorming": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Antes de qualquer trabalho criativo, conduz uma conversa para transformar a ideia em spec aprovada."
+  },
+  "diagnosing-superpowers": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Investiga por que uma sessão com superpowers deu errado: trabalho repetido, plano ignorado, skill que não disparou."
+  },
+  "dispatching-parallel-agents": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Divide 2+ tarefas independentes entre subagents em paralelo."
+  },
+  "executing-plans": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Executa um plano de implementação passo a passo, com checkpoints de revisão."
+  },
+  "finishing-a-development-branch": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Com tudo verde, decide como integrar: merge, PR ou limpeza da branch."
+  },
+  "receiving-code-review": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Avalia feedback de review com rigor técnico antes de aplicar, sem concordar no automático."
+  },
+  "requesting-code-review": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Pede uma revisão independente do trabalho antes de declarar pronto ou fazer merge."
+  },
+  "subagent-driven-development": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Executa um plano com um subagent por tarefa e revisão entre elas."
+  },
+  "systematic-debugging": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Depuração em 4 fases: achar a causa raiz antes de propor qualquer correção."
+  },
+  "test-driven-development": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "TDD de verdade: teste falhando primeiro, depois o código mínimo."
+  },
+  "using-git-worktrees": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Cria uma worktree isolada antes de começar uma feature."
+  },
+  "using-superpowers": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Carregada no início da sessão: ensina o agente a procurar e usar as skills antes de responder."
+  },
+  "verification-before-completion": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Exige rodar a verificação e ver a saída antes de dizer \"pronto\"."
+  },
+  "writing-plans": {
+   "plugin": "superpowers",
+   "group": "processo",
+   "summary": "Transforma uma spec em plano de implementação detalhado, tarefa por tarefa."
+  },
+  "writing-skills": {
+   "plugin": "superpowers",
+   "group": "skills-memoria",
+   "summary": "Cria e testa skills novas com o mesmo método do TDD."
+  }
+ },
+ "extras": {
+  "remotion": {
+   "group": "animacao",
+   "summary": "14 skills do Remotion (vídeo em React)",
+   "source": "remotion-dev/skills",
+   "cmd": [
+    "npx",
+    "-y",
+    "skills",
+    "add",
+    "remotion-dev/skills",
+    "--skill",
+    "*",
+    "-a",
+    "antigravity",
+    "-g",
+    "-y",
+    "--copy"
+   ]
+  },
+  "video-trimming": {
+   "group": "audio-video",
+   "summary": "Corte de vídeo com IA",
+   "source": "eachlabs/skills",
+   "cmd": [
+    "npx",
+    "-y",
+    "skills",
+    "add",
+    "eachlabs/skills",
+    "--skill",
+    "video-trimming",
+    "-a",
+    "antigravity",
+    "-g",
+    "-y",
+    "--copy"
+   ]
+  },
+  "better-portuguese": {
+   "group": "skills-memoria",
+   "summary": "Português melhor nas respostas",
+   "source": "rafaelquintanilha/skills",
+   "cmd": [
+    "npx",
+    "-y",
+    "skills",
+    "add",
+    "rafaelquintanilha/skills",
+    "--skill",
+    "better-portuguese",
+    "-a",
+    "antigravity",
+    "-g",
+    "-y",
+    "--copy"
+   ]
+  },
+  "web-design-guidelines": {
+   "group": "design",
+   "summary": "Revisão de UI pelas Web Interface Guidelines",
+   "source": "vercel-labs/agent-skills",
+   "cmd": [
+    "npx",
+    "-y",
+    "skills",
+    "add",
+    "vercel-labs/agent-skills",
+    "--skill",
+    "web-design-guidelines",
+    "-a",
+    "antigravity",
+    "-g",
+    "-y",
+    "--copy"
+   ]
+  },
+  "screen-flow": {
+   "group": "design",
+   "summary": "plan-screen, to-wireframe, to-img, img-to-html, openrouter-img",
+   "source": "rtadewald/skills",
+   "cmd": [
+    "npx",
+    "-y",
+    "skills",
+    "add",
+    "rtadewald/skills",
+    "--skill",
+    "plan-screen",
+    "to-wireframe",
+    "to-img",
+    "img-to-html",
+    "openrouter-img",
+    "-a",
+    "antigravity",
+    "-g",
+    "-y",
+    "--copy"
+   ]
+  },
+  "extract-ds": {
+   "group": "design",
+   "summary": "Design system a partir de um site (versão Antigravity)",
+   "source": "mbello1998/extract-ds-antigravity",
+   "cmd": [
+    "npx",
+    "-y",
+    "skills",
+    "add",
+    "mbello1998/extract-ds-antigravity",
+    "-a",
+    "antigravity",
+    "-g",
+    "-y",
+    "--copy"
+   ]
+  }
+ },
+ "plugins": {
+  "blueprint-studio": {
+   "displayName": "Blueprint Studio",
+   "description": "Blueprint Studio Asset Generator: images, icons, logos, banners and brand assets in your brand Styles, via the Blueprint Studio MCP server. Migrated from the Claude Code plugin."
+  },
+  "caveman-mode": {
+   "displayName": "Caveman mode (always on)",
+   "description": "Always-on caveman voice rule, same as the Claude Code SessionStart hook. Turn this plugin off to go back to normal prose; the caveman skills stay in claude-skills."
+  },
+  "claude-skills": {
+   "displayName": "Claude Skills & Plugins",
+   "description": "Claude Code skills, plugins and subagents converted to run in Antigravity, with a Claude -> Antigravity tool map."
+  },
+  "motion-studio": {
+   "displayName": "Motion Studio (HyperFrames)",
+   "description": "Video made in code with HyperFrames (HTML rendered to video): blocks, media, slideshows, reverse any video, Figma and Remotion import. Converted from Claude Code skills."
+  },
+  "superpowers": {
+   "displayName": "Superpowers",
+   "description": "Make your coding agent a better engineer"
+  }
+ }
+}

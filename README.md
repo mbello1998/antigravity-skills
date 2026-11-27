@@ -6,9 +6,12 @@
   <img src="https://img.shields.io/badge/plugins-5-22c55e?style=for-the-badge">
   <img src="https://img.shields.io/badge/Antigravity-ready-f59e0b?style=for-the-badge">
   <img src="https://img.shields.io/badge/origem-Claude%20Code-d97757?style=for-the-badge">
+  <img src="https://img.shields.io/badge/by-SKL%20Developers-f59e0b?style=for-the-badge">
 </p>
 
 <h3 align="center">Skills, plugins e subagents do Claude Code convertidos para rodar no Google Antigravity</h3>
+
+<p align="center">Criado por <a href="https://github.com/mbello1998"><b>SKL Developers</b></a></p>
 
 <p align="center"><b>141 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
 
@@ -56,6 +59,45 @@ flowchart LR
    ```
 
 6. Quer também Remotion, Figma e as outras que não posso redistribuir? Rode `install-extras.ps1` (Windows) ou `install-extras.sh`. Veja [Skills extras](#skills-extras).
+
+### 🎯 Instalação seletiva (por grupo ou por skill)
+
+Não precisa instalar tudo. O `install.mjs` copia só o que você escolher para `~/.gemini/config/plugins/`, já com as dependências (por exemplo `cartographer-audit` leva junto o `cartographer`) e sem duplicar skills que você já tem.
+
+**Uma por uma:** a primeira opção do menu, **Instalar uma por uma**, abre a lista completa com busca (digite `video`, `gsap`, `pdf`...). **Enter** instala só a skill destacada e volta para a lista, marcando com ✓ o que já entrou. Dentro de um grupo, a tecla **i** faz o mesmo. Pela linha de comando: `node install.mjs --skill <nome>`.
+
+O menu interativo tem banner, setas ↑↓ para navegar, **espaço** para marcar um grupo, **→** para abrir o grupo e escolher skill por skill, **a** para marcar tudo e **Enter** para ver o resumo antes de instalar. A instalação mostra uma barra de progresso e um resumo no fim.
+
+```bash
+node install.mjs                       # menu interativo
+node install.mjs --list                # grupos disponíveis
+node install.mjs --list audio-video    # skills de um grupo
+node install.mjs --group audio-video   # só áudio e vídeo
+node install.mjs --group design,animacao
+node install.mjs --skill gsap-core,animate,impeccable
+node install.mjs --plugin superpowers  # plugin inteiro
+node install.mjs --all                 # tudo
+node install.mjs --group netlify --dry-run   # só mostra o que faria
+node install.mjs --skill gsap-core --uninstall
+```
+
+No Windows também dá para usar `.\install.ps1 --group audio-video`; no macOS/Linux, `./install.sh --group audio-video`.
+
+| | Grupo | Skills | Extras via npx |
+| --- | --- | --- | --- |
+| 🧠 | `processo` | 19 | — |
+| 🎞️ | `animacao` | 22 | `remotion` |
+| 🎨 | `design` | 13 | `web-design-guidelines`, `screen-flow`, `extract-ds` |
+| 🖼️ | `imagem` | 6 | — |
+| 🌐 | `netlify` | 15 | — |
+| 🔍 | `navegador` | 7 | — |
+| 🪨 | `caveman` | 23 | — |
+| 🛠️ | `codigo` | 13 | — |
+| 📄 | `documentos` | 6 | — |
+| 🧩 | `skills-memoria` | 11 | `better-portuguese` |
+| 🎧 | `audio-video` | 6 | `video-trimming` |
+
+Opções: `--no-extras` (não baixa os extras), `--force` (sobrescreve), `--dest <pasta>` (outro destino). Extras são as skills sem licença de redistribuição, baixadas da fonte oficial com `npx skills add`.
 
 > [!TIP]
 > Não quer o caveman sempre ligado? Desligue só o plugin `caveman-mode`. As skills do caveman continuam em `claude-skills`.
@@ -1758,6 +1800,12 @@ bash install-extras.sh
 - `skill-creator` roda avaliações com `claude -p` (precisa do Claude Code instalado).
 - `structured-memory` e `task-observer` foram escritas para os arquivos de memória do Claude; no Antigravity elas gravam em `AGENTS.md` / `GEMINI.md`.
 - Skills que no Claude dependem de ferramentas exclusivas dele (Artifacts, Claude in Chrome, computer use) não estão aqui.
+
+## 👨‍💻 Criador
+
+Projeto criado e mantido por **[SKL Developers](https://github.com/mbello1998)**: conversão das skills do Claude Code para o Antigravity, tradução de ferramentas, hooks, instalador seletivo, auditoria e documentação.
+
+Se este repositório te ajudou, deixe uma ⭐ e cite **SKL Developers** ao reaproveitar o instalador ou a conversão.
 
 ## 🙏 Créditos e licenças
 
