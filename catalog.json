@@ -461,7 +461,7 @@
   "contrato-de-estilo": {
    "plugin": "claude-skills",
    "group": "design",
-   "summary": "Padrão de entrega de design: checagens automáticas (axe, toque, foco, tokens), captura antes/depois e modos rápido/completo com notas até 8+."
+   "summary": "Padrão de entrega de design: checagens automáticas, rubrica 4/6/8/10, avaliador separado, captura antes/depois e modos rápido/completo. Dependências inclusas."
   },
   "cookie-debugging": {
    "plugin": "claude-skills",

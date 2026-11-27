@@ -629,12 +629,12 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 </details>
 
 <details>
-<summary><b><code>contrato-de-estilo</code></b> — Padrão de entrega de design: checagens automáticas (axe, toque, foco, tokens), captura antes/depois e modos rápido/completo com notas até 8+.</summary>
+<summary><b><code>contrato-de-estilo</code></b> — Padrão de entrega de design: checagens automáticas, rubrica 4/6/8/10, avaliador separado, captura antes/depois e modos rápido/completo. Dependências inclusas.</summary>
 
 > 💬 **Exemplo:** _"Aplica o contrato de estilo nessa tela."_
 
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
-- 📝 Descrição original: Contrato de estilo para melhorar o design de qualquer interface — site, app web, app mobile ou programa desktop — sem quebrar o que funciona. Checagens automáticas (axe-core, alvos de toque, rolagem horizontal, texto cortado, foco visível, cor solta fora dos tokens) limitam as notas; captura antes/depois em 360/768/1440 px; modo rápido para ajustes e modo completo para telas novas. Use SEMPRE ao terminar qualquer trabalho que mexa em interface (tela, página, componente, estilo) em qualquer projeto, antes de declarar pronto. Use também quando o usuário pedir "melhora o design", "deixa mais boni
+- 📝 Descrição original: Contrato de estilo para melhorar o design de qualquer interface — site, app web, app mobile ou programa desktop — sem quebrar o que funciona. Checagens automáticas (axe-core, alvos de toque, rolagem horizontal, texto cortado, foco visível, cor solta fora dos tokens) limitam as notas; rubrica com âncoras 4/6/8/10; avaliador separado que só vê as imagens; captura antes/depois em 360/768/1440 px; modo rápido para ajustes e completo (máx. 4 rodadas) para telas novas. Dependências inclusas. Use SEMPRE ao terminar qualquer trabalho que mexa em interface (tela, página, componente, estilo) em qualquer
 - 📂 [`plugins/claude-skills/skills/contrato-de-estilo/SKILL.md`](plugins/claude-skills/skills/contrato-de-estilo/SKILL.md)
 
 </details>
