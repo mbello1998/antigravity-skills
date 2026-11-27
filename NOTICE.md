@@ -154,11 +154,7 @@ Existem na minha instalação, mas não podem ser redistribuídas publicamente (
 | --- | --- |
 | `animate-catalog` | origem/licença não identificada |
 | `better-portuguese` | repositório de origem sem licença |
-| `built-in-browser` | Anthropic, licença proprietária |
-| `chrome-browser` | Anthropic, licença proprietária |
-| `computer-use` | Anthropic, licença proprietária |
 | `deep-research` | Anthropic, licença proprietária |
-| `docs` | Anthropic, licença proprietária |
 | `extract-ds` | repositório de origem sem licença |
 | `figma-3d-transforms` | plugin oficial da Figma sem licença |
 | `figma-code-connect` | plugin oficial da Figma sem licença |
@@ -179,8 +175,6 @@ Existem na minha instalação, mas não podem ser redistribuídas publicamente (
 | `figma-use-slides` | plugin oficial da Figma sem licença |
 | `google-workspace` | Anthropic, licença proprietária |
 | `img-to-html` | origem/licença não identificada |
-| `import-memory` | Anthropic, licença proprietária |
-| `morning` | Anthropic, licença proprietária |
 | `openrouter-img` | repositório de origem sem licença |
 | `particle-system` | origem/licença não identificada |
 | `plan-screen` | origem/licença não identificada |

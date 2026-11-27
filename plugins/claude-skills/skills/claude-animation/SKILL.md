@@ -81,7 +81,7 @@ brief ─▶ style bible + beat sheet ─▶ film.mjs (copy the template) ─▶
 ## Quick start
 
 ```bash
-SK=~/.claude/skills/claude-animation            # wherever this skill lives
+SK=~/.gemini/config/plugins/claude-skills/skills/claude-animation   # wherever this skill lives
 mkdir my-film && cd my-film && cp $SK/templates/film-template.mjs film.mjs
 CLAUDE_ANIMATION_LIB=$SK/lib node film.mjs sheet 0,1,2,3,4    # look
 CLAUDE_ANIMATION_LIB=$SK/lib node film.mjs render             # out/template.mp4

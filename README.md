@@ -61,7 +61,7 @@ flowchart LR
 > Não quer o caveman sempre ligado? Desligue só o plugin `caveman-mode`. As skills do caveman continuam em `claude-skills`.
 
 > [!NOTE]
-> Requer `node` no PATH para os hooks (superpowers e git-guardrails) e `python` para várias skills com scripts.
+> Requer `node`, `python`, `ffmpeg` e `jq` (`winget install jqlang.jq`). Relatório de verificação em [AUDIT.md](AUDIT.md).
 
 ## 🔁 Tradução Claude Code → Antigravity
 
