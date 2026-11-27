@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="Antigravity Skills" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-138-7c3aed?style=for-the-badge">
+  <img src="https://img.shields.io/badge/skills-141-7c3aed?style=for-the-badge">
   <img src="https://img.shields.io/badge/subagents-26-0ea5e9?style=for-the-badge">
   <img src="https://img.shields.io/badge/plugins-5-22c55e?style=for-the-badge">
   <img src="https://img.shields.io/badge/Antigravity-ready-f59e0b?style=for-the-badge">
@@ -10,7 +10,7 @@
 
 <h3 align="center">Skills, plugins e subagents do Claude Code convertidos para rodar no Google Antigravity</h3>
 
-<p align="center"><b>138 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
+<p align="center"><b>141 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
 
 ---
 
@@ -27,7 +27,7 @@ Este repositório reúne as skills que eu uso no **Claude Code**, já convertida
 
 ```mermaid
 flowchart LR
-  R[antigravity-skills] --> CS[claude-skills<br/>110 skills · 24 agents]
+  R[antigravity-skills] --> CS[claude-skills<br/>113 skills · 24 agents]
   R --> SP[superpowers<br/>15 skills · hook SessionStart]
   R --> BP[blueprint-studio<br/>4 skills · MCP · 2 agents]
   R --> MS[motion-studio<br/>9 skills · HyperFrames]
@@ -54,6 +54,8 @@ flowchart LR
    ```json
    "connect-apps": { "url": "https://connect.composio.dev/mcp", "headers": { "x-consumer-api-key": "SUA_CHAVE" } }
    ```
+
+6. Quer também Remotion, Figma e as outras que não posso redistribuir? Rode `install-extras.ps1` (Windows) ou `install-extras.sh`. Veja [Skills extras](#skills-extras).
 
 > [!TIP]
 > Não quer o caveman sempre ligado? Desligue só o plugin `caveman-mode`. As skills do caveman continuam em `claude-skills`.
@@ -82,7 +84,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 | | Categoria | Skills |
 | --- | --- | --- |
 | 🧠 | [Processo e engenharia](#processo-e-engenharia) | 19 |
-| 🎞️ | [Animação e motion](#animacao-e-motion) | 19 |
+| 🎞️ | [Animação e motion](#animacao-e-motion) | 22 |
 | 🎨 | [Design e front-end](#design-e-front-end) | 13 |
 | 🖼️ | [Imagem e arte](#imagem-e-arte) | 6 |
 | 🌐 | [Netlify e deploy](#netlify-e-deploy) | 15 |
@@ -469,6 +471,28 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 </details>
 
 <details>
+<summary><b><code>lottie-animation</code></b> — Coloca e controla animações Lottie: play no scroll, hover, sincronia com o estado.</summary>
+
+> 💬 **Exemplo:** _"Coloca essa animação Lottie tocando no scroll."_
+
+- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills)
+- 📝 Descrição original: This skill should be used when the user asks to "add a Lottie animation", "play a .lottie or .json animation", "integrate a Bodymovin/After Effects animation on web or mobile", "control Lottie playback / segments", "make a scroll-driven Lottie", "recolor a Lottie at runtime", or "export an AE animation to Lottie". Covers dotLottie/lottie-web integration, playback control, interactivity, theming, and the AE export checklist.
+- 📂 [`plugins/claude-skills/skills/lottie-animation/SKILL.md`](plugins/claude-skills/skills/lottie-animation/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>page-transition-animation</code></b> — Transições entre páginas: View Transitions, Barba, cortinas e morph de elemento compartilhado.</summary>
+
+> 💬 **Exemplo:** _"Faz uma transição de cortina entre as páginas."_
+
+- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills)
+- 📝 Descrição original: This skill should be used when the user asks to "animate page or route transitions", "add a page transition or crossfade between views", "animate route changes in Next.js App Router", "use the View Transitions API", "AnimatePresence exit doesn't fire on navigation", or "Framer Motion exit animation not working / exit animation before unmount in Next.js". Covers enter/exit page-transition animation with the View Transitions API and Framer Motion, for Next.js App Router and general SPA routing.
+- 📂 [`plugins/claude-skills/skills/page-transition-animation/SKILL.md`](plugins/claude-skills/skills/page-transition-animation/SKILL.md)
+
+</details>
+
+<details>
 <summary><b><code>remotion-to-hyperframes</code></b> — Traz vídeo em código ou filmagem (Remotion, Motion Canvas, Lottie, Three.js, p5.js) para o HyperFrames, conferindo frame a frame.</summary>
 
 > 💬 **Exemplo:** _"Converte meu projeto Remotion para HyperFrames."_
@@ -520,6 +544,17 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📦 Plugin: `motion-studio` · 📜 Licença: Apache-2.0 · 🔗 Origem: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
 - 📝 Descrição original: Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for "an episode of", "in the style of", "sample this style", 「用这个风格做一集」. One video to copy is reverse-any-video.
 - 📂 [`plugins/motion-studio/skills/style-sampling/SKILL.md`](plugins/motion-studio/skills/style-sampling/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>svg-animation</code></b> — Anima SVG: desenho de traço, morph de path, ícones animados, com GSAP ou CSS.</summary>
+
+> 💬 **Exemplo:** _"Anima o logo SVG se desenhando na tela."_
+
+- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills)
+- 📝 Descrição original: This skill should be used when the user asks to "animate an SVG", "make a line draw itself on", "do a stroke draw-on / signature animation", "morph one shape into another", "move an element along a path", "animate an icon/logo", or "animate an SVG gradient or filter". Covers stroke-dashoffset draw-on, path morphing, motion-along-path, and animated icons/gradients/filters via CSS, SMIL, and GSAP.
+- 📂 [`plugins/claude-skills/skills/svg-animation/SKILL.md`](plugins/claude-skills/skills/svg-animation/SKILL.md)
 
 </details>
 
@@ -1676,6 +1711,37 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📂 [`plugins/claude-skills/skills/video-motion-graphics/SKILL.md`](plugins/claude-skills/skills/video-motion-graphics/SKILL.md)
 
 </details>
+
+<a id="skills-extras"></a>
+
+## 📥 Skills extras (instaladas da fonte oficial)
+
+Estas skills eu também uso, mas o repositório de origem **não tem licença**, então não posso redistribuir os arquivos. Os scripts abaixo instalam cada uma direto do autor, no Antigravity (`~/.gemini/config/skills/`):
+
+```powershell
+# Windows
+powershell -ExecutionPolicy Bypass -File install-extras.ps1
+```
+```bash
+# macOS / Linux
+bash install-extras.sh
+```
+
+| Skills | Fonte | Comando |
+| --- | --- | --- |
+| 14 `remotion-*` (create, captions, render, studio, maps, saas...) | [remotion-dev/skills](https://github.com/remotion-dev/skills) | `npx skills add remotion-dev/skills --skill '*' -a antigravity -g -y --copy` |
+| `better-portuguese` | [rafaelquintanilha/skills](https://github.com/rafaelquintanilha/skills) | `npx skills add rafaelquintanilha/skills --skill better-portuguese -a antigravity -g -y --copy` |
+| `video-trimming` | [eachlabs/skills](https://github.com/eachlabs/skills) | `npx skills add eachlabs/skills --skill video-trimming -a antigravity -g -y --copy` |
+| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a antigravity -g -y --copy` |
+| `plan-screen`, `to-wireframe`, `to-img`, `img-to-html`, `openrouter-img` | [rtadewald/skills](https://github.com/rtadewald/skills) | `npx skills add rtadewald/skills --skill plan-screen to-wireframe to-img img-to-html openrouter-img -a antigravity -g -y --copy` |
+| `extract-ds` (versão Antigravity) | [mbello1998/extract-ds-antigravity](https://github.com/mbello1998/extract-ds-antigravity) | `npx skills add mbello1998/extract-ds-antigravity -a antigravity -g -y --copy` |
+| Skills da Figma (`figma-*`) + MCP | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | plugin oficial: Marketplace do Antigravity ou `agy plugin install https://github.com/figma/mcp-server-guide` |
+
+> [!NOTE]
+> Testado: os 6 comandos `npx skills add` instalaram as 23 skills numa pasta de teste. O plugin da Figma não foi testado aqui. Se instalar o plugin da Figma, remova o servidor `figma` do `mcp_config.json` do `claude-skills` para não duplicar o nome.
+
+> [!WARNING]
+> Ficam de fora de vez: as 8 skills proprietárias da Anthropic (`computer-use`, `docs`, `morning`, `chrome-browser`, `built-in-browser`, `deep-research`, `google-workspace`, `import-memory`), que só existem dentro dos serviços da Anthropic; `animate-catalog` (é o `animate` do rtadewald/skills, que colide com o `animate` do Emil Kowalski); e `threejs-animation`, `shader-glsl`, `particle-system` e `transcribe-video`, que não têm fonte pública conhecida.
 
 ## 🤖 Subagents
 

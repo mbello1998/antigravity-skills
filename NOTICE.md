@@ -79,6 +79,7 @@ Tudo aqui foi convertido do Claude Code para o Antigravity. O texto das skills �
 | `karpathy-guidelines` | `claude-skills` | karpathy-guidelines | MIT (frontmatter) |
 | `lean-build` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
 | `lemo-opuscar` | `claude-skills` | [lemo-opuscar (lemolab)](https://github.com/lemomo-ai/lemo-opuscar) | MIT AND CC-BY-NC-4.0 |
+| `lottie-animation` | `claude-skills` | [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills) | MIT |
 | `media-use` | `motion-studio` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 | `megacave` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
 | `memory-leak-debugging` | `claude-skills` | [chrome-devtools-mcp (Google)](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Apache-2.0 |
@@ -101,6 +102,7 @@ Tudo aqui foi convertido do Claude Code para o Antigravity. O texto das skills �
 | `netlify-mcp-servers` | `claude-skills` | [netlify-skills (Netlify)](https://github.com/anthropics/claude-plugins-official) | MIT |
 | `omniout` | `claude-skills` | omniout | MIT |
 | `omniout-add-fallback` | `claude-skills` | omniout | MIT |
+| `page-transition-animation` | `claude-skills` | [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills) | MIT |
 | `pdf` | `claude-skills` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | `pick-ui-library` | `claude-skills` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
 | `playground` | `claude-skills` | [playground (Anthropic)](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 |
@@ -122,6 +124,7 @@ Tudo aqui foi convertido do Claude Code para o Antigravity. O texto das skills �
 | `subagent-driven-development` | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
 | `superdesign` | `claude-skills` | [superdesign](https://superdesign.dev) | MIT |
 | `surgical-patch` | `claude-skills` | [caveman (Julius Brussee)](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
+| `svg-animation` | `claude-skills` | [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills) | MIT |
 | `systematic-debugging` | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
 | `task-observer` | `claude-skills` | task-observer | MIT |
 | `task-observer-learn` | `claude-skills` | task-observer | MIT |
@@ -177,10 +180,8 @@ Existem na minha instalação, mas não podem ser redistribuídas publicamente (
 | `google-workspace` | Anthropic, licença proprietária |
 | `img-to-html` | origem/licença não identificada |
 | `import-memory` | Anthropic, licença proprietária |
-| `lottie-animation` | origem/licença não identificada |
 | `morning` | Anthropic, licença proprietária |
 | `openrouter-img` | repositório de origem sem licença |
-| `page-transition-animation` | origem/licença não identificada |
 | `particle-system` | origem/licença não identificada |
 | `plan-screen` | origem/licença não identificada |
 | `remotion-best-practices` | remotion-dev/skills sem licença (fica só local) |
@@ -198,7 +199,6 @@ Existem na minha instalação, mas não podem ser redistribuídas publicamente (
 | `remotion-studio` | remotion-dev/skills sem licença (fica só local) |
 | `remotion-upgrade` | remotion-dev/skills sem licença (fica só local) |
 | `shader-glsl` | origem/licença não identificada |
-| `svg-animation` | origem/licença não identificada |
 | `threejs-animation` | origem/licença não identificada |
 | `to-img` | origem/licença não identificada |
 | `to-wireframe` | origem/licença não identificada |
