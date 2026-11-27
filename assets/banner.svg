@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Antigravity Skills">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#1a1033"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa">
+        <animate attributeName="stop-color" values="#a78bfa;#38bdf8;#f59e0b;#a78bfa" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#38bdf8">
+        <animate attributeName="stop-color" values="#38bdf8;#f59e0b;#a78bfa;#38bdf8" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .orb { animation: float 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .orb.b { animation-delay: -2s; animation-duration: 7s; }
+    .orb.c { animation-delay: -4s; animation-duration: 9s; }
+    .dot { animation: rise 10s linear infinite; }
+    .ring { animation: spin 24s linear infinite; transform-origin: 1010px 160px; }
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+    @keyframes rise { from { transform: translateY(40px); opacity: 0 } 15% { opacity: .9 } to { transform: translateY(-340px); opacity: 0 } }
+    @keyframes spin { to { transform: rotate(360deg) } }
+    @media (prefers-reduced-motion: reduce) { .orb, .dot, .ring { animation: none } }
+  </style>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="1010" cy="160" r="170" fill="url(#glow)"/>
+  <g class="ring" fill="none" stroke="#a78bfa" stroke-opacity=".35">
+    <ellipse cx="1010" cy="160" rx="120" ry="44"/>
+    <ellipse cx="1010" cy="160" rx="120" ry="44" transform="rotate(60 1010 160)"/>
+    <ellipse cx="1010" cy="160" rx="120" ry="44" transform="rotate(120 1010 160)"/>
+  </g>
+  <circle class="orb" cx="1010" cy="160" r="26" fill="#a78bfa"/>
+  <circle class="orb b" cx="905" cy="105" r="9" fill="#38bdf8"/>
+  <circle class="orb c" cx="1110" cy="225" r="7" fill="#f59e0b"/>
+  <g fill="#e9d5ff">
+    <circle class="dot" cx="120" cy="320" r="2"/>
+    <circle class="dot" cx="300" cy="320" r="1.5" style="animation-delay:-3s"/>
+    <circle class="dot" cx="520" cy="320" r="2" style="animation-delay:-6s"/>
+    <circle class="dot" cx="700" cy="320" r="1.5" style="animation-delay:-1.5s"/>
+    <circle class="dot" cx="820" cy="320" r="2" style="animation-delay:-8s"/>
+  </g>
+  <text x="64" y="150" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="64" font-weight="800" fill="url(#txt)">Antigravity Skills</text>
+  <text x="66" y="200" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" fill="#cbd5e1">Claude Code skills, plugins &amp; subagents — convertidos para o Antigravity</text>
+  <text x="66" y="250" font-family="Consolas, monospace" font-size="18" fill="#94a3b8">~/.gemini/config/plugins/  ·  superpowers  ·  blueprint-studio  ·  caveman</text>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "name": "blueprint-studio",
+  "displayName": "Blueprint Studio",
+  "version": "2.7.0",
+  "description": "Blueprint Studio Asset Generator: images, icons, logos, banners and brand assets in your brand Styles, via the Blueprint Studio MCP server. Migrated from the Claude Code plugin.",
+  "homepage": "https://blueprintstudio.ai"
+}

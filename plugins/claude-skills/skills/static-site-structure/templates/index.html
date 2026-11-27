@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página inicial · Nome do site</title>
+  <meta name="description" content="Uma frase descrevendo a página.">
+  <meta property="og:title" content="Nome do site">
+  <meta property="og:description" content="Uma frase descrevendo a página.">
+  <meta property="og:image" content="https://exemplo.com/assets/img/og.jpg">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="topo__marca" href="/">Nome do site</a>
+    <button class="menu__toggle" type="button" aria-expanded="false">Menu</button>
+    <nav class="menu__nav">
+      <ul class="menu__lista">
+        <li><a href="/">Início</a></li>
+        <li><a href="/sobre">Sobre</a></li>
+        <li><a href="/contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero__titulo">Título da página</h1>
+      <p class="hero__texto">Um parágrafo de apoio.</p>
+      <a class="botao" href="/contato">Chamada para ação</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Nome do site</p>
+  </footer>
+
+  <script type="module" src="js/main.js" defer></script>
+</body>
+</html>

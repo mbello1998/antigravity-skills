@@ -1,0 +1,6 @@
+{
+  "name": "caveman-mode",
+  "displayName": "Caveman mode (always on)",
+  "version": "1.0.0",
+  "description": "Always-on caveman voice rule, same as the Claude Code SessionStart hook. Turn this plugin off to go back to normal prose; the caveman skills stay in claude-skills."
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "blueprint-studio-asset-generator": {
+      "url": "https://tools.blueprintstudio.ai/api/mcp"
+    }
+  }
+}

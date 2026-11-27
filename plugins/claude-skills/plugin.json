@@ -1,0 +1,6 @@
+{
+  "name": "claude-skills",
+  "displayName": "Claude Skills & Plugins",
+  "version": "1.3.0",
+  "description": "Claude Code skills, plugins and subagents converted to run in Antigravity, with a Claude -> Antigravity tool map."
+}

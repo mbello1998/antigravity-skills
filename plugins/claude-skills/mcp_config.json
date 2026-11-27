@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp?client=claude-code-plugin"
+    },
+    "figma": {
+      "url": "https://mcp.figma.com/mcp"
+    },
+    "exa": {
+      "url": "https://mcp.exa.ai/mcp?client=agent-plugin"
+    },
+    "netlify": {
+      "url": "https://netlify-mcp.netlify.app/mcp"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.11.0"
+      ]
+    }
+  }
+}
