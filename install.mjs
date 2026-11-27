@@ -136,9 +136,23 @@ function existingElsewhere(dest, name, plugin) {
   return hits;
 }
 
-function copy(src, dst, dry) {
+function copy(src, dst, dry, filter) {
   if (dry) return;
-  fs.cpSync(src, dst, { recursive: true, force: true });
+  fs.cpSync(src, dst, { recursive: true, force: true, ...(filter ? { filter } : {}) });
+}
+
+// Regra presa a uma skill: rules/<skill>.md, onde <skill> e uma skill do mesmo plugin.
+// So vai junto quando a skill e instalada (ou ja esta no destino).
+const ruleSkill = (plugin, file) => {
+  const n = path.basename(file, '.md');
+  return CAT.skills[n] && CAT.skills[n].plugin === plugin ? n : null;
+};
+function rulesFilter(plugin, srcRules, dst, list) {
+  return (f) => {
+    if (path.dirname(f) !== srcRules) return true;
+    const n = ruleSkill(plugin, f);
+    return !n || list.includes(n) || fs.existsSync(path.join(dst, 'skills', n));
+  };
 }
 
 function install(sel, o) {
@@ -166,7 +180,8 @@ function install(sel, o) {
     for (const f of PLUGIN_FILES) {
       if (!fs.existsSync(path.join(src, f))) continue;
       if (f === 'mcp_config.json' && fs.existsSync(path.join(dst, f)) && !o.force) continue; // keep user's keys
-      copy(path.join(src, f), path.join(dst, f), o.dry);
+      const filter = f === 'rules' ? rulesFilter(plugin, path.join(src, 'rules'), dst, list) : null;
+      copy(path.join(src, f), path.join(dst, f), o.dry, filter);
     }
     const data = new Set();
     for (const s of list) {
@@ -194,6 +209,8 @@ function uninstall(sel, o) {
     const t = path.join(o.dest, CAT.skills[s].plugin, 'skills', s);
     if (!fs.existsSync(t)) { skipped.push(`${s} (não instalada)`); continue; }
     if (!o.dry) fs.rmSync(t, { recursive: true, force: true });
+    const rule = path.join(o.dest, CAT.skills[s].plugin, 'rules', s + '.md');
+    if (fs.existsSync(rule) && !o.dry) fs.rmSync(rule, { force: true });
     console.log(`  ${C.r}✗${C.x} ${s}`); done.push(s);
   }
   if (sel.extras.length) console.log(`${C.d}Extras ficam em ~/.gemini/config/skills; remova com: npx skills remove <nome> -a antigravity -g${C.x}`);

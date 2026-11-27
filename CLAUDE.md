@@ -9,6 +9,7 @@ Repositório público com skills, plugins e subagents do Claude Code convertidos
 - `plugins/caveman-mode/` — regra always-on oficial do caveman (`src/rules/caveman-activate.md`).
 - `plugins/motion-studio/` — 9 skills HyperFrames (heygen-com/hyperframes, Apache-2.0) + `rules/AGENTS.md`. As 14 `remotion-*` ficam só na instalação local (remotion-dev/skills sem licença).
 - `install.mjs` + `lib/tui.mjs` — instalador seletivo (grupo, skill, plugin, tudo). Sem argumentos abre o menu TUI (setas, espaço, →, a, Enter); com argumentos, barra de progresso + caixa de resumo. Lê `catalog.json` (gerado por `.build/make_catalog.py`). Atalhos `install.ps1` / `install.sh`.
+- Regras presas a skill: `rules/<skill>.md` (ex.: `contrato-de-estilo.md`) só é copiada quando a skill de mesmo nome é instalada (ou já está no destino), e sai no `--uninstall` dela. `AGENTS.md` e regras sem skill homônima vão sempre.
 - `install-extras.ps1` / `install-extras.sh` — instalam no Antigravity, direto da fonte oficial, as skills sem licença que não podem ser redistribuídas (Remotion, rtadewald, better-portuguese, video-trimming, web-design-guidelines, extract-ds). Testados numa pasta temporária: 23 skills instaladas.
 - Build: `bash .build/build_all.sh` (plugins -> README -> catalog -> README). `README.md`, `NOTICE.md` e `catalog.json` são gerados por `.build/build_repo.py` + `.build/make_readme.py` + `.build/make_catalog.py` (pasta local, fora do git: tem caminhos da máquina); `assets/banner.svg` é o banner animado.
 
