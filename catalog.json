@@ -461,7 +461,7 @@
   "contrato-de-estilo": {
    "plugin": "claude-skills",
    "group": "design",
-   "summary": "Padrão de entrega de design: tokens, componentes e loop de screenshots com notas até 8+, em qualquer site ou app."
+   "summary": "Padrão de entrega de design: checagens automáticas (axe, toque, foco, tokens), captura antes/depois e modos rápido/completo com notas até 8+."
   },
   "cookie-debugging": {
    "plugin": "claude-skills",

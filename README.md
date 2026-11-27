@@ -629,12 +629,12 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 </details>
 
 <details>
-<summary><b><code>contrato-de-estilo</code></b> — Padrão de entrega de design: tokens, componentes e loop de screenshots com notas até 8+, em qualquer site ou app.</summary>
+<summary><b><code>contrato-de-estilo</code></b> — Padrão de entrega de design: checagens automáticas (axe, toque, foco, tokens), captura antes/depois e modos rápido/completo com notas até 8+.</summary>
 
 > 💬 **Exemplo:** _"Aplica o contrato de estilo nessa tela."_
 
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
-- 📝 Descrição original: Contrato de estilo para melhorar o design de qualquer interface — site, app web, app mobile ou programa desktop — sem quebrar o que funciona. Mapeia o sistema visual atual, extrai tokens, corrige componentes e telas, e só entrega depois de um loop de screenshots antes/depois com notas 1–10 até tudo ficar 8+. Use SEMPRE ao terminar qualquer trabalho que mexa em interface (tela, página, componente, estilo) em qualquer projeto, antes de declarar pronto. Use também quando o usuário pedir "melhora o design", "deixa mais bonito", "dá um upgrade visual", "aplica o contrato de estilo" ou invocar /cont
+- 📝 Descrição original: Contrato de estilo para melhorar o design de qualquer interface — site, app web, app mobile ou programa desktop — sem quebrar o que funciona. Checagens automáticas (axe-core, alvos de toque, rolagem horizontal, texto cortado, foco visível, cor solta fora dos tokens) limitam as notas; captura antes/depois em 360/768/1440 px; modo rápido para ajustes e modo completo para telas novas. Use SEMPRE ao terminar qualquer trabalho que mexa em interface (tela, página, componente, estilo) em qualquer projeto, antes de declarar pronto. Use também quando o usuário pedir "melhora o design", "deixa mais boni
 - 📂 [`plugins/claude-skills/skills/contrato-de-estilo/SKILL.md`](plugins/claude-skills/skills/contrato-de-estilo/SKILL.md)
 
 </details>
