@@ -8,7 +8,11 @@ Quem fez o código não dá a nota final. No modo completo, a nota vem de um ava
 - **Antigravity:** `invoke_subagent` com o mesmo prompt.
 - **Sem subagente disponível:** dar a nota você mesmo com a rubrica e marcar a tabela como **"autoavaliação"** na entrega.
 
-Antes de chamar, salvar o diff num arquivo: `git diff <base> > out/diff.patch` (incluir arquivos novos com `git add -N .` antes, ou listar os caminhos deles no prompt).
+Antes de chamar:
+- Salvar o diff: `git diff <base> > out/diff.patch` (com `--base main`, use `git diff main...HEAD` mais `git diff` do que não foi commitado).
+- Listar os arquivos novos: `git ls-files --others --exclude-standard`. **Não** usar `git add -N`: mexe no índice do usuário.
+- Rodar `probe.mjs --compare`, `bench.mjs` e `check.mjs --probe ... --bench ...`. Sem isso os tetos medidos não entram.
+
 Preencha os campos entre `<>` com caminhos absolutos. Não acrescente explicações sobre o que você mudou nem por quê: isso contamina a nota.
 
 ```
@@ -18,13 +22,20 @@ Pode ler qualquer arquivo do projeto para entender o contexto do diff.
 Material:
 - Rubrica: <SKILL_DIR>/references/rubrica.md (leia primeiro)
 - Diff da tarefa: <PROJETO>/out/diff.patch
-- Arquivos novos (se não estiverem no diff): <lista>
+- Arquivos novos (não estão no diff): <lista>
 - Checagens automáticas: <PROJETO>/out/check-backend.json
-  (campo "tetos": critério limitado a 6; campo "suspeitas": avalie cada uma e diga se procede)
+  ("tetos": nota máxima por critério; "suspeitas": avalie cada uma e diga se procede)
 - Antes x depois das rotas: <PROJETO>/out/probe/compare.json (ou "sem API")
+- Bench: <PROJETO>/out/bench/<after ou compare>.json (ou "não medido")
 - O que foi pedido, em uma frase: <ex.: "endpoint POST /pedidos que cria pedido e debita estoque">
 
-Para cada critério da rubrica, dê uma nota de 1 a 10 usando as âncoras. Avalie só o que o diff mexeu, não o projeto inteiro. Respeite os tetos do check-backend.json. Pule "dados" se o diff não mexe em banco, fila ou arquivo persistido.
+Para cada critério da rubrica, dê uma nota de 1 a 10 usando as âncoras. Avalie só o que o diff mexeu, não o projeto inteiro. A nota nunca passa do teto do check-backend.json. Pule "dados" se o diff não mexe em banco, fila ou arquivo persistido. Desempenho, conectividade-recursos e console sem bench: marque "não medido" ao lado da nota.
+
+Só aponte problema ligado a falha observável, contrato violado, fronteira de segurança, risco de integridade de dados ou problema de manutenção demonstrado. Nada de risco especulativo. Gravidade:
+- P0: exposição de segurança/privacidade, perda de dados, queda geral.
+- P1: regressão visível ao usuário, autorização quebrada, contrato público inválido, fluxo principal falhando.
+- P2: defeito concreto de correção, desempenho, manutenção ou teste com chance real de causar erro.
+- P3: limpeza pequena (só liste se sobrar espaço).
 
 Responda exatamente neste formato:
 
@@ -37,21 +48,29 @@ Responda exatamente neste formato:
 | dados | n | ... | ... |
 | observabilidade | n | ... | ... |
 | desempenho | n | ... | ... |
+| conectividade-recursos | n | ... | ... |
+| console | n | ... | ... |
 | manutencao | n | ... | ... |
+
+Pedido x entregue:
+- Falta ou pela metade: <...> (ou "nada")
+- Escopo extra (não pedido): <...> (ou "nada")
+- Parece feito mas está errado: <...> (ou "nada")
 
 Suspeitas do check: <para cada uma: arquivo:linha — procede / falso positivo — por quê, em uma frase>
 
 3 piores problemas (do mais grave ao menos grave):
-1. <problema> — <arquivo:linha> — <o que mudaria, em uma frase, sem código>
+1. [P0-P3] <problema> — <arquivo:linha> — <como reproduzir ou qual contrato quebra> — <o que mudaria, em uma frase, sem código>
 2. ...
 3. ...
+
+Se não houver problema, escreva "Nenhum problema encontrado." e diga qual lacuna de verificação ficou (ex.: sem teste de concorrência).
 ```
 
 ## Como usar a resposta
 
-- A nota de cada critério é o **menor** valor entre: a nota do avaliador e o teto do `check.mjs`/`--compare`.
+- A nota de cada critério é o **menor** valor entre: a nota do avaliador e o teto do `check.mjs` (que já inclui o `--probe` e o `--bench`).
 - Se a sua impressão diverge da do avaliador em 2 pontos ou mais, vale a do avaliador. Registre a divergência no relatório.
-- Suspeita que o avaliador diz que procede vira correção obrigatória na rodada seguinte, antes dos 3 piores problemas.
-- Os "3 piores problemas" do avaliador são os 3 que você corrige na rodada seguinte, antes de qualquer ideia sua.
+- Ordem de correção na rodada seguinte: P0/P1, suspeitas que o avaliador disse que procedem, itens de "pedido x entregue", e só depois os demais "piores problemas".
+- Escopo extra não pedido: tirar ou perguntar ao usuário, nunca deixar passar calado.
 - Cada rodada usa um avaliador **novo**, sem a resposta anterior (pra não ancorar na nota velha).
-- Rodar o `check.mjs` e o `probe.mjs --compare` antes de chamar o avaliador; sem eles os tetos ficam sem verificação.

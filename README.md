@@ -1434,7 +1434,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 > 💬 **Exemplo:** _"Aplica o contrato de backend nesse endpoint."_
 
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
-- 📝 Descrição original: Contrato de qualidade para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas (testes, tipos, lint, audit de dependências, segredos e sobras de debug no diff) limitam as notas; rubrica com âncoras 4/6/8/10; avaliador separado que só vê o diff e os relatórios; antes/depois das rotas (status, formato da resposta, latência p50/p95) acusa quebra de contrato; modo rápido para ajustes e completo (máx. 4 rodadas) para features novas. Sem dependências, só Node 18+. Use ao terminar trabalho de backend (endpoint, regra de negócio, banco, i
+- 📝 Descrição original: Contrato de qualidade para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas em paralelo (testes, tipos, lint, audit de dependências, segredos, credenciais e sobras de debug no diff) limitam as notas; bench mede e pontua desempenho (latência, carga, vazão) e conectividade/recursos (erros, keep-alive, compressão, CPU, memória, handles) e a saída no console (ruído, stack trace, segredo no log, data/hora e nível) do servidor rodando; antes/depois das rotas acusa quebra de contrato; rubrica com âncoras 4/6/8/10; avaliador separado (
 - 📂 [`plugins/claude-skills/skills/contrato-de-backend/SKILL.md`](plugins/claude-skills/skills/contrato-de-backend/SKILL.md)
 
 </details>

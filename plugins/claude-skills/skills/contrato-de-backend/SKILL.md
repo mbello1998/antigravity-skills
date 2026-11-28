@@ -1,6 +1,6 @@
 ---
 name: contrato-de-backend
-description: Contrato de qualidade para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas (testes, tipos, lint, audit de dependências, segredos e sobras de debug no diff) limitam as notas; rubrica com âncoras 4/6/8/10; avaliador separado que só vê o diff e os relatórios; antes/depois das rotas (status, formato da resposta, latência p50/p95) acusa quebra de contrato; modo rápido para ajustes e completo (máx. 4 rodadas) para features novas. Sem dependências, só Node 18+. Use ao terminar trabalho de backend (endpoint, regra de negócio, banco, integração, job, script) antes de declarar pronto, ou quando o usuário pedir "revisa o backend", "deixa isso robusto", "aplica o contrato de backend" ou invocar /contrato-de-backend.
+description: Contrato de qualidade para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas em paralelo (testes, tipos, lint, audit de dependências, segredos, credenciais e sobras de debug no diff) limitam as notas; bench mede e pontua desempenho (latência, carga, vazão) e conectividade/recursos (erros, keep-alive, compressão, CPU, memória, handles) e a saída no console (ruído, stack trace, segredo no log, data/hora e nível) do servidor rodando; antes/depois das rotas acusa quebra de contrato; rubrica com âncoras 4/6/8/10; avaliador separado (gravidade P0–P3, pedido x entregue) que só vê o diff e os relatórios; modo rápido para ajustes e completo (máx. 4 rodadas) para features novas. Sem dependências, só Node 18+. Use ao terminar trabalho de backend (endpoint, regra de negócio, banco, integração, job, script) antes de declarar pronto, ou quando o usuário pedir "revisa o backend", "deixa isso robusto", "aplica o contrato de backend" ou invocar /contrato-de-backend.
 ---
 
 # Contrato de backend
@@ -32,6 +32,7 @@ Tarefa que mexe em backend **e** interface: este contrato no backend, `contrato-
 | Quando | Correção de bug, ajuste em endpoint existente, refatoração pequena, até ~3 arquivos | Endpoint ou serviço novo, mudança de schema/migração, integração externa, autenticação, pedido explícito |
 | `check.mjs` | Obrigatório | Obrigatório |
 | `probe.mjs` | Só as rotas tocadas, se houver API | Todas as rotas tocadas e as vizinhas que dependem do mesmo código |
+| `bench.mjs` | Só se a tarefa mexeu em caminho quente (consulta, laço, cache, I/O) | Sempre que houver API, antes e depois |
 | Notas | Você mesmo, com a rubrica, só nos critérios que a tarefa tocou | Avaliador separado (subagente), com a rubrica, em todos os critérios |
 | Rodadas | 1 rodada; se algo ficar < 8, corrige e roda de novo só o `check.mjs` | Até todas as notas 8+, **no máximo 4 rodadas** |
 | Entrega | 1 linha por critério tocado + falhas corrigidas | Tabela completa + antes/depois + o que mudou por rodada |
@@ -41,7 +42,7 @@ Mexeu em autenticação, permissão, pagamento ou migração destrutiva: sempre 
 
 ### Limite de rodadas (modo completo)
 
-Uma rodada = corrigir → `check.mjs` → `probe.mjs` → avaliador. Na 4ª rodada, se ainda houver nota < 8, **parar** e entregar com este relatório, sem começar a 5ª:
+Uma rodada = corrigir → `probe.mjs` → `bench.mjs` → `check.mjs --probe --bench` → avaliador. Na 4ª rodada, se ainda houver nota < 8, **parar** e entregar com este relatório, sem começar a 5ª:
 
 ```
 Parei na rodada 4 de 4.
@@ -65,17 +66,19 @@ node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --base main  # diff contra outro re
 node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --src src --full   # sem git ou projeto inteiro
 ```
 
-- Detecta a stack (Node, Python, Go, Rust) e roda **só o que o projeto já tem**: testes, tipos, lint, audit. Não instala nada.
+- Detecta a stack (Node, Python, Go, Rust) e roda **só o que o projeto já tem**: testes, tipos, lint, audit. Não instala nada. As etapas rodam em paralelo (`--jobs 3`; Go/Rust uma por vez); o audit fica em cache por 24 h pela hash do lockfile (`--no-cache` refaz).
   - Node: scripts `test`, `typecheck`/`tsc --noEmit`, `lint` do `package.json`; `npm audit`.
-  - Python: `pytest`, `mypy`/`pyright`, `ruff`/`flake8` (se configurados no projeto); `pip-audit` se instalado.
+  - Python: `pytest` (respeita `pytest.ini`/`testpaths`; sem config, roda só `tests/` e avisa dos `test_*.py` soltos na raiz, que costumam ser E2E), `mypy`/`pyright`, `ruff`/`flake8` (se configurados); `pip-audit` se instalado.
   - Go: `go test`, `go vet`, `golangci-lint`, `govulncheck`. Rust: `cargo test`, `check`, `clippy`, `audit`.
 - Cada etapa sai como `passou`, `falhou`, `nao-configurado` ou `nao-verificado` (ex.: audit offline). **"Não configurado" nunca conta como passou.**
-- Varre só as linhas adicionadas no diff (dívida antiga não trava a tarefa nova):
-  - **Tetos:** segredo no código (o valor nunca é impresso), sobra de debug (`console.log`, `print(`, `debugger`, `pdb`, `dbg!`...), marcador de conflito de merge, `.env` fora do `.gitignore`.
-  - **Suspeitas** (não limitam nota, vão pro avaliador): SQL montado com string, `catch`/`except` vazio, HTTP sem timeout, TODO novo, CORS `*`, TLS desligado, `eval`/`exec`/`shell=True`.
+- Varre só as linhas adicionadas no diff, ignorando mudança só de indentação (dívida antiga não trava a tarefa nova). `--base main` compara com o merge-base, como `git diff main...HEAD`; ref inexistente para com erro.
+  - **Tetos:** segredo no código (o valor nunca é impresso), `.env` ou arquivo de credencial (`client_secret*.json`, `token.json`, `*.pem`, `cookies.txt`, `id_rsa`...) fora do `.gitignore`, sobra de debug (`console.log`, `print(`, `debugger`, `pdb`, `dbg!`...), marcador de conflito de merge.
+  - Em arquivo de CLI/script (`argparse`, `click`, `sys.argv`, shebang, pasta `bin/`/`scripts/`), `print`/`console.log` é o produto: vira suspeita, não teto.
+  - **Suspeitas** (não limitam nota, vão pro avaliador): SQL montado com string, `catch`/`except` vazio, HTTP sem timeout (`requests`, `httpx`, `urlopen`, `http.Get`), subprocesso sem timeout, conexão aberta por chamada (sem pool), sleep bloqueante, TODO novo, CORS `*`, TLS desligado, `eval`/`exec`/`shell=True`.
   - Falso positivo: comentário `contrato:ok` na linha. Use pouco e só com motivo.
 - Saída: resumo no console, `out/check-backend.json` e código de saída 1 se algum critério ficou limitado.
-- Testes lentos: `--timeout 600` (segundos por comando). Pular etapa: `--skip audit,lint`.
+- Testes lentos: `--timeout 600` (segundos por comando; no estouro a árvore de processos é morta). Pular etapa: `--skip audit,lint`.
+- Juntar os medidos: `--probe out/probe/compare.json` (quebra → teto 6 em contrato) e `--bench out/bench/compare.json` (nota medida vira teto de desempenho e conectividade-recursos; regressão → teto 6).
 
 ### Antes/depois das rotas
 
@@ -89,9 +92,26 @@ node "${CLAUDE_SKILL_DIR}/scripts/probe.mjs" --compare out/probe/before.json out
 ```
 
 - Mede por rota: status, content-type, **formato** da resposta (chaves e tipos, nunca valores) e latência p50/p95 em `--n` requisições (padrão 20).
-- `--compare` acusa **quebra**: status mudou de família ou virou 5xx, campo removido, tipo mudou, resposta deixou de ser JSON, mais erros. Acusa **regressão**: p95 subiu mais que `--limiar` (padrão 25%) e mais de 5 ms. Campo novo é só informação.
+- `--compare` acusa **quebra**: status mudou de família ou virou 5xx, campo removido, tipo mudou, resposta deixou de ser JSON, mais erros. Campo novo, erro corrigido (5xx → 2xx) e latência são só informação: regressão de desempenho quem acusa é o `bench.mjs --compare`, que mede o ruído.
 - Rotas com corpo ou cabeçalho: `--routes-file rotas.json` com `[{ "method": "POST", "path": "/x", "body": {...} }]`. Autenticação: `--header "Authorization: Bearer ..."` (não vai pro JSON).
 - **Segurança:** só GET/HEAD/OPTIONS por padrão. POST/PUT/PATCH/DELETE pedem `--allow-write` e devem rodar contra banco de teste. URL fora de localhost pede `--allow-remote`. Nunca rodar contra produção.
+### Nota medida de desempenho, conectividade e recursos
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/bench.mjs" --url http://localhost:3000 --routes "GET /health,GET /api/itens" --label before
+# ... fazer as mudanças ...
+node "${CLAUDE_SKILL_DIR}/scripts/bench.mjs" --url http://localhost:3000 --routes "GET /health,GET /api/itens" --label after
+node "${CLAUDE_SKILL_DIR}/scripts/bench.mjs" --compare out/bench/before.json out/bench/after.json
+```
+
+- Por rota, em cada nível de concorrência (`--c 1,10`, `--duration 4` s cada): p50/p95/p99, vazão, erros, timeouts, 5xx/429, reuso de conexão (keep-alive), versão HTTP, compressão, cabeçalhos de cache.
+- Saída no console: suba o servidor com stdout/stderr num arquivo (`python server.py > out/server.log 2>&1`) e passe `--log out/server.log`. O bench lê só o que entrou durante a carga e pontua linhas por requisição, stack traces, segredos no log (valor omitido), repetição, data/hora e nível, linhas gigantes.
+- Do processo do servidor (achado pela porta; ou `--pid`): CPU média, memória (início, pico, depois do repouso), threads e handles. Crescimento que não volta = suspeita de vazamento.
+- Gera `notas.desempenho`, `notas.conectividade-recursos` e `notas.console` (1–10, com motivos) pelas faixas da rubrica. Orçamentos: `--budget-p95 200` ms, `--budget-mem 512` MB; ajuste ao que o produto promete.
+- Ruído: o nível 1 roda em 3 rodadas (`--rounds`); o `--compare` só acusa regressão quando o p95 piora mais que `--limiar` (25%), mais de 5 ms **e** mais que 2× o ruído. Mudança de desempenho dentro do ruído é neutra: **neutro = reverter**, não manter complexidade que não pagou nada.
+- Mesmas travas do probe (só GET e só localhost sem `--allow-write`/`--allow-remote`). **Não** rodar contra rota que chama API externa (YouTube, pagamento, IA): a carga vai pra lá e gera rate limit. Use rota que só lê dados locais.
+- Registrar cada tentativa de otimização, inclusive as revertidas, numa tabela `ideia | antes → depois | mantida/revertida | por quê` no CLAUDE.md ou PERF.md do projeto, pra ninguém repetir ideia que já falhou.
+
 - Sem API (worker, script, CLI): o "antes/depois" é a saída dos testes e, se fizer sentido, a saída do comando em uma entrada fixa (`out/before.txt` x `out/after.txt`).
 
 ## 3. Antes de mexer em qualquer coisa
@@ -134,7 +154,7 @@ Ordem padrão: A → B → C → D.
 
 ## 6. Loop antes de entregar
 
-1. Rodar `check.mjs`. Cada falha limita a nota de um critério a **no máximo 6**, sem exceção:
+1. Rodar `probe.mjs` e `bench.mjs` (depois) com os `--compare`, e então `check.mjs --probe out/probe/compare.json --bench out/bench/compare.json`. Cada falha limita a nota de um critério a **no máximo 6**, sem exceção:
 
    | Falha automática | Critério limitado a 6 |
    |---|---|
@@ -147,9 +167,10 @@ Ordem padrão: A → B → C → D.
    | Sobra de debug | manutenção; observabilidade se for print/console.log |
    | Marcador de conflito de merge | correção, manutenção |
    | Quebra no `probe.mjs --compare` (não pedida) | contrato |
-   | Regressão de p95 no `probe.mjs --compare` | desempenho |
+   | Regressão além do ruído no `bench.mjs --compare` | desempenho |
+   | Nota medida do `bench.mjs` | desempenho, conectividade-recursos e console ficam limitados à nota medida (pode ser < 6) |
 
-2. Rodar `probe.mjs` (depois) e o `--compare`. LER o `out/probe/compare.json`.
+2. LER `out/probe/compare.json`, `out/bench/compare.json` e `out/check-backend.json`.
 3. Dar nota de 1 a 10 usando as âncoras de `references/rubrica.md` (4, 6, 8, 10 por critério), respeitando os tetos do passo 1.
    - **Modo completo:** a nota vem de um avaliador separado que só vê o diff, os relatórios e a rubrica. Prompt e regras em `references/avaliador.md`. Nota final = menor valor entre avaliador e teto. Divergência de 2+ pontos: vale a do avaliador.
    - **Modo rápido:** você mesmo dá a nota, com a rubrica aberta.
@@ -161,12 +182,16 @@ Ordem padrão: A → B → C → D.
    - segurança (segredos, injeção, autorização, dependências)
    - dados (transação, índice, migração reversível, idempotência) — pular se não mexeu em dados
    - observabilidade (log estruturado, contexto do erro, sem dado sensível)
-   - desempenho (sem N+1, sem trabalho repetido, p95 estável)
+   - desempenho (medido: latência no orçamento, escala sob carga, sem regressão; código: sem N+1, sem trabalho repetido)
+   - conectividade e recursos (medido: zero erro sob carga, keep-alive, compressão, memória/threads/handles estáveis; código: pool, timeout em toda saída)
+   - saída no console (medido: terminal limpo e objetivo sob carga, sem trace, sem segredo, com data/hora e nível)
    - manutenção (legível, tipado, sem duplicação, nomes claros)
-4. Corrigir na ordem: todas as falhas automáticas, depois as suspeitas que o avaliador confirmou, depois os 3 piores problemas. Repetir até todas as notas serem 8+ (respeitando o limite de rodadas da seção 1).
+4. Corrigir na ordem: todas as falhas automáticas, depois P0/P1 do avaliador, as suspeitas que ele confirmou, o "pedido x entregue", e por fim os demais piores problemas. Repetir até todas as notas serem 8+ (respeitando o limite de rodadas da seção 1).
 5. Só então apresentar, com a tabela de notas final, o resultado do `check.mjs` (passou ou o que ficou, incluindo o que saiu como `nao-configurado`/`nao-verificado`) e o resumo do `--compare`. Dizer quem deu a nota (avaliador ou autoavaliação).
 
 ## 7. Regras gerais
+
+- **Saída limpa e objetiva, inclusive a sua.** Os scripts mostram no terminal só o resumo (uma linha por etapa ou critério, tetos e motivos) e guardam o detalhe no JSON de `out/`. Na entrega, faça igual: tabela de notas, uma linha por critério, o que travou e o que falta. Nada de colar log inteiro; cite o arquivo e a linha.
 
 - Manter o CLAUDE.md do projeto atualizado a cada decisão de backend (stack, como rodar testes, formato de erro, convenção de rotas, variáveis de ambiente), sem precisar pedir.
 - `out/` não é versionado (adicionar ao `.gitignore`).
