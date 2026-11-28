@@ -623,7 +623,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 > 💬 **Exemplo:** _"Passa essa tela na banca-selo."_
 
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
-- 📝 Descrição original: Banca-selo de design (antigo contrato-de-estilo) — banca avaliadora que só dá o selo de entrega quando todas as notas chegam a 8+. Melhora o design de qualquer interface — site, app web, app mobile ou programa desktop — sem quebrar o que funciona. Checagens automáticas (axe-core, alvos de toque, rolagem horizontal, texto cortado, foco visível, cor solta fora dos tokens) limitam as notas; rubrica com âncoras 4/6/8/10; avaliador separado que só vê as imagens; captura antes/depois em 360/768/1440 px; modo rápido para ajustes e completo (máx. 4 rodadas) para telas novas. Dependências inclusas. Use
+- 📝 Descrição original: Use SEMPRE ao terminar qualquer trabalho que mexa em interface (tela, página, componente, estilo, layout) em qualquer projeto, antes de declarar pronto: site, app web, app mobile ou programa desktop. Use também quando o usuário pedir "melhora o design", "deixa mais bonito", "dá um upgrade visual", "a página está lenta", "melhora a acessibilidade", "aplica a banca-selo", "passa na banca", "aplica o contrato de estilo" ou invocar /banca-selo-design. Irmã de banca-selo-backend (APIs) e banca-selo-auditoria (repositório inteiro).
 - 📂 [`plugins/claude-skills/skills/banca-selo-design/SKILL.md`](plugins/claude-skills/skills/banca-selo-design/SKILL.md)
 
 </details>
@@ -1368,7 +1368,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 > 💬 **Exemplo:** _"Audita este repositório inteiro na banca-selo."_
 
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
-- 📝 Descrição original: Banca-selo de auditoria universal (irmã da banca-selo-design e banca-selo-backend) — audita qualquer repositório ou linguagem (Node/TS, Python, Go, Rust, Java, C#, PHP, Ruby, Swift, Docker/CI/IaC, monorepos) combinando checagens automáticas (segredos, sharp edges, supply chain, arquitetura/ciclos/duplicação, higiene de repo e infra), verificação anti-falso-positivo (source-to-sink) e rubrica 4/6/8/10 com avaliador independente; só dá o selo de entrega quando todas as notas chegam a 8+. Zero dependências, só Node 18+. Use quando o usuário pedir "audita o projeto", "auditoria completa", "auditor
+- 📝 Descrição original: Use quando o usuário pedir para auditar um repositório ou base de código de qualquer linguagem ("audita o projeto", "auditoria completa", "auditoria de código", "auditoria de segurança", "revisa a arquitetura", "health check do repo", "acha os problemas", "passa na banca de auditoria", "audita e corrige") ou invocar /banca-selo-auditoria; também antes de entregar uma release, ao receber um repositório de terceiros para avaliar, ou quando suspeitar de segredo vazado, dependência insegura ou acoplamento ruim. Irmã de banca-selo-design (telas) e banca-selo-backend (APIs em execução).
 - 📂 [`plugins/claude-skills/skills/banca-selo-auditoria/SKILL.md`](plugins/claude-skills/skills/banca-selo-auditoria/SKILL.md)
 
 </details>
@@ -1379,7 +1379,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 > 💬 **Exemplo:** _"Passa esse endpoint na banca-selo."_
 
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
-- 📝 Descrição original: Banca-selo de backend (antigo contrato-de-backend) — banca avaliadora que só dá o selo de entrega quando todas as notas chegam a 8+, para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas em paralelo (testes, tipos, lint, audit de dependências, segredos, credenciais e sobras de debug no diff) limitam as notas; bench mede e pontua desempenho (latência, carga, vazão) e conectividade/recursos (erros, keep-alive, compressão, CPU, memória, handles) e a saída no console (ruído, stack trace, segredo no log, data/hora e nível) do servid
+- 📝 Descrição original: Use ao terminar trabalho de backend (endpoint, API, serviço, worker, fila, regra de negócio, banco, migração, integração, job, script, CLI) antes de declarar pronto, ou quando o usuário pedir "revisa o backend", "deixa isso robusto", "testa a API", "a API está lenta", "tem falha de segurança na API?", "aplica a banca-selo no backend", "passa na banca", "aplica o contrato de backend" ou invocar /banca-selo-backend. Tarefa que mexe em backend e interface: esta no backend e banca-selo-design nas telas; repositório inteiro: banca-selo-auditoria.
 - 📂 [`plugins/claude-skills/skills/banca-selo-backend/SKILL.md`](plugins/claude-skills/skills/banca-selo-backend/SKILL.md)
 
 </details>
