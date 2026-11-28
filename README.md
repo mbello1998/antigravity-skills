@@ -618,6 +618,17 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 </details>
 
 <details>
+<summary><b><code>banca-selo-design</code></b> — Banca avaliadora de design (selo só com notas 8+): checagens automáticas, rubrica 4/6/8/10, avaliador separado, captura antes/depois e modos rápido/completo. Dependências inclusas.</summary>
+
+> 💬 **Exemplo:** _"Passa essa tela na banca-selo."_
+
+- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
+- 📝 Descrição original: Banca-selo de design (antigo contrato-de-estilo) — banca avaliadora que só dá o selo de entrega quando todas as notas chegam a 8+. Melhora o design de qualquer interface — site, app web, app mobile ou programa desktop — sem quebrar o que funciona. Checagens automáticas (axe-core, alvos de toque, rolagem horizontal, texto cortado, foco visível, cor solta fora dos tokens) limitam as notas; rubrica com âncoras 4/6/8/10; avaliador separado que só vê as imagens; captura antes/depois em 360/768/1440 px; modo rápido para ajustes e completo (máx. 4 rodadas) para telas novas. Dependências inclusas. Use
+- 📂 [`plugins/claude-skills/skills/banca-selo-design/SKILL.md`](plugins/claude-skills/skills/banca-selo-design/SKILL.md)
+
+</details>
+
+<details>
 <summary><b><code>break-ui</code></b> — Tenta quebrar a UI com dados de pior caso: nomes enormes, campos vazios, contagens gigantes.</summary>
 
 > 💬 **Exemplo:** _"Tenta quebrar essa tabela de clientes."_
@@ -625,17 +636,6 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [emilkowalski/skills](https://github.com/emilkowalski/skills)
 - 📝 Descrição original: Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a "Demo data / Worst case" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to "try the worst case". For visual design critique use emil-design-eng; for motion use review-animations.
 - 📂 [`plugins/claude-skills/skills/break-ui/SKILL.md`](plugins/claude-skills/skills/break-ui/SKILL.md)
-
-</details>
-
-<details>
-<summary><b><code>contrato-de-estilo</code></b> — Padrão de entrega de design: checagens automáticas, rubrica 4/6/8/10, avaliador separado, captura antes/depois e modos rápido/completo. Dependências inclusas.</summary>
-
-> 💬 **Exemplo:** _"Aplica o contrato de estilo nessa tela."_
-
-- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
-- 📝 Descrição original: Contrato de estilo para melhorar o design de qualquer interface — site, app web, app mobile ou programa desktop — sem quebrar o que funciona. Checagens automáticas (axe-core, alvos de toque, rolagem horizontal, texto cortado, foco visível, cor solta fora dos tokens) limitam as notas; rubrica com âncoras 4/6/8/10; avaliador separado que só vê as imagens; captura antes/depois em 360/768/1440 px; modo rápido para ajustes e completo (máx. 4 rodadas) para telas novas. Dependências inclusas. Use SEMPRE ao terminar qualquer trabalho que mexa em interface (tela, página, componente, estilo) em qualquer
-- 📂 [`plugins/claude-skills/skills/contrato-de-estilo/SKILL.md`](plugins/claude-skills/skills/contrato-de-estilo/SKILL.md)
 
 </details>
 
@@ -1363,6 +1363,17 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 </details>
 
 <details>
+<summary><b><code>banca-selo-backend</code></b> — Banca avaliadora de backend (selo só com notas 8+): testes, tipos, lint, audit e segredos no diff limitam a nota; antes/depois das rotas acusa quebra de contrato; rubrica 4/6/8/10 e avaliador separado. Sem dependências.</summary>
+
+> 💬 **Exemplo:** _"Passa esse endpoint na banca-selo."_
+
+- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
+- 📝 Descrição original: Banca-selo de backend (antigo contrato-de-backend) — banca avaliadora que só dá o selo de entrega quando todas as notas chegam a 8+, para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas em paralelo (testes, tipos, lint, audit de dependências, segredos, credenciais e sobras de debug no diff) limitam as notas; bench mede e pontua desempenho (latência, carga, vazão) e conectividade/recursos (erros, keep-alive, compressão, CPU, memória, handles) e a saída no console (ruído, stack trace, segredo no log, data/hora e nível) do servid
+- 📂 [`plugins/claude-skills/skills/banca-selo-backend/SKILL.md`](plugins/claude-skills/skills/banca-selo-backend/SKILL.md)
+
+</details>
+
+<details>
 <summary><b><code>build-mcp-app</code></b> — Adiciona UI interativa (widgets) a um servidor MCP.</summary>
 
 > 💬 **Exemplo:** _"Coloca um widget de gráfico no meu MCP."_
@@ -1425,17 +1436,6 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: cartographer plugin (Roei Michael)
 - 📝 Descrição original: Build the dependency + call graph + Mermaid diagrams only — no review subagents, no cost.
 - 📂 [`plugins/claude-skills/skills/cartographer-map/SKILL.md`](plugins/claude-skills/skills/cartographer-map/SKILL.md)
-
-</details>
-
-<details>
-<summary><b><code>contrato-de-backend</code></b> — Padrão de entrega de backend: testes, tipos, lint, audit e segredos no diff limitam a nota; antes/depois das rotas acusa quebra de contrato; rubrica 4/6/8/10 e avaliador separado. Sem dependências.</summary>
-
-> 💬 **Exemplo:** _"Aplica o contrato de backend nesse endpoint."_
-
-- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
-- 📝 Descrição original: Contrato de qualidade para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas em paralelo (testes, tipos, lint, audit de dependências, segredos, credenciais e sobras de debug no diff) limitam as notas; bench mede e pontua desempenho (latência, carga, vazão) e conectividade/recursos (erros, keep-alive, compressão, CPU, memória, handles) e a saída no console (ruído, stack trace, segredo no log, data/hora e nível) do servidor rodando; antes/depois das rotas acusa quebra de contrato; rubrica com âncoras 4/6/8/10; avaliador separado (
-- 📂 [`plugins/claude-skills/skills/contrato-de-backend/SKILL.md`](plugins/claude-skills/skills/contrato-de-backend/SKILL.md)
 
 </details>
 

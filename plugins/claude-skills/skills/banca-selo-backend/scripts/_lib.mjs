@@ -1,4 +1,4 @@
-// Utilitarios compartilhados pelos scripts do contrato de backend.
+// Utilitarios compartilhados pelos scripts da banca-selo · backend.
 // Sem dependencias: so Node 18+ (fetch, child_process).
 import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';

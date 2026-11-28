@@ -7,4 +7,4 @@ node_modules/
 *.key
 memory/
 .build/
-!plugins/claude-skills/skills/contrato-de-estilo/node_modules/
+!plugins/claude-skills/skills/banca-selo-design/node_modules/

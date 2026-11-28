@@ -66,8 +66,8 @@
    "about": "Direção visual, crítica de UI, design systems e mobile",
    "skills": [
     "apple-design",
+    "banca-selo-design",
     "break-ui",
-    "contrato-de-estilo",
     "design",
     "design-mobile-apps",
     "emil-design-eng",
@@ -175,13 +175,13 @@
    "about": "Auditoria de codebase, React, MCP, refatoração segura",
    "skills": [
     "agent-sdk-new-app",
+    "banca-selo-backend",
     "build-mcp-app",
     "build-mcp-server",
     "build-mcpb",
     "cartographer",
     "cartographer-audit",
     "cartographer-map",
-    "contrato-de-backend",
     "omniout",
     "omniout-add-fallback",
     "vercel-composition-patterns",
@@ -318,6 +318,16 @@
    "plugin": "claude-skills",
    "group": "audio-video",
    "summary": "Transcreve e corta vídeo pelo que é falado."
+  },
+  "banca-selo-backend": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Banca avaliadora de backend (selo só com notas 8+): testes, tipos, lint, audit e segredos no diff limitam a nota; antes/depois das rotas acusa quebra de contrato; rubrica 4/6/8/10 e avaliador separado. Sem dependências."
+  },
+  "banca-selo-design": {
+   "plugin": "claude-skills",
+   "group": "design",
+   "summary": "Banca avaliadora de design (selo só com notas 8+): checagens automáticas, rubrica 4/6/8/10, avaliador separado, captura antes/depois e modos rápido/completo. Dependências inclusas."
   },
   "break-ui": {
    "plugin": "claude-skills",
@@ -458,16 +468,6 @@
    "plugin": "claude-skills",
    "group": "skills-memoria",
    "summary": "Analisa o código e recomenda automações: hooks, subagents, skills, MCP."
-  },
-  "contrato-de-backend": {
-   "plugin": "claude-skills",
-   "group": "codigo",
-   "summary": "Padrão de entrega de backend: testes, tipos, lint, audit e segredos no diff limitam a nota; antes/depois das rotas acusa quebra de contrato; rubrica 4/6/8/10 e avaliador separado. Sem dependências."
-  },
-  "contrato-de-estilo": {
-   "plugin": "claude-skills",
-   "group": "design",
-   "summary": "Padrão de entrega de design: checagens automáticas, rubrica 4/6/8/10, avaliador separado, captura antes/depois e modos rápido/completo. Dependências inclusas."
   },
   "cookie-debugging": {
    "plugin": "claude-skills",

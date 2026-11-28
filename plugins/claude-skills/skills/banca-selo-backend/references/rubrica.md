@@ -1,4 +1,4 @@
-# Rubrica do contrato de backend
+# Rubrica da banca-selo · backend
 
 Âncoras para dar nota sem chute. Use a âncora mais alta que o código cumpre **por inteiro**. Se cumpre o 8 e só parte do 10, a nota é 8 ou 9.
 Os tetos do `check.mjs` e do `probe.mjs --compare` vêm antes de tudo: critério com falha automática não passa de 6.

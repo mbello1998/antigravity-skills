@@ -1,11 +1,11 @@
 ---
-name: contrato-de-backend
-description: Contrato de qualidade para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas em paralelo (testes, tipos, lint, audit de dependências, segredos, credenciais e sobras de debug no diff) limitam as notas; bench mede e pontua desempenho (latência, carga, vazão) e conectividade/recursos (erros, keep-alive, compressão, CPU, memória, handles) e a saída no console (ruído, stack trace, segredo no log, data/hora e nível) do servidor rodando; antes/depois das rotas acusa quebra de contrato; rubrica com âncoras 4/6/8/10; avaliador separado (gravidade P0–P3, pedido x entregue) que só vê o diff e os relatórios; modo rápido para ajustes e completo (máx. 4 rodadas) para features novas. Sem dependências, só Node 18+. Use ao terminar trabalho de backend (endpoint, regra de negócio, banco, integração, job, script) antes de declarar pronto, ou quando o usuário pedir "revisa o backend", "deixa isso robusto", "aplica o contrato de backend" ou invocar /contrato-de-backend.
+name: banca-selo-backend
+description: Banca-selo de backend (antigo contrato-de-backend) — banca avaliadora que só dá o selo de entrega quando todas as notas chegam a 8+, para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas em paralelo (testes, tipos, lint, audit de dependências, segredos, credenciais e sobras de debug no diff) limitam as notas; bench mede e pontua desempenho (latência, carga, vazão) e conectividade/recursos (erros, keep-alive, compressão, CPU, memória, handles) e a saída no console (ruído, stack trace, segredo no log, data/hora e nível) do servidor rodando; antes/depois das rotas acusa quebra de contrato; rubrica com âncoras 4/6/8/10; avaliador separado (gravidade P0–P3, pedido x entregue) que só vê o diff e os relatórios; modo rápido para ajustes e completo (máx. 4 rodadas) para features novas. Sem dependências, só Node 18+. Use ao terminar trabalho de backend (endpoint, regra de negócio, banco, integração, job, script) antes de declarar pronto, ou quando o usuário pedir "revisa o backend", "deixa isso robusto", "aplica a banca-selo no backend", "passa na banca", "aplica o contrato de backend" ou invocar /banca-selo-backend.
 ---
 
-# Contrato de backend
+# Banca-selo · backend
 
-Irmão do `contrato-de-estilo`, para o que não tem tela: API, serviço, worker, fila, script, CLI, migração.
+Irmão do `banca-selo-design`, para o que não tem tela: API, serviço, worker, fila, script, CLI, migração.
 O objetivo é entregar código correto, seguro e observável sem quebrar quem já usa.
 
 ## 0. Padrão de entrega
@@ -17,7 +17,7 @@ Ao terminar uma tarefa de backend:
 3. Se alguma nota ficar abaixo de 8, corrigir antes de entregar. Se bater o limite de rodadas, entregar com o relatório de parada da seção 1.
 4. Entregar com a tabela de notas final, o resultado do `check.mjs` e o antes/depois das rotas (quando houver API).
 
-Tarefa que mexe em backend **e** interface: este contrato no backend, `contrato-de-estilo` nas telas.
+Tarefa que mexe em backend **e** interface: este contrato no backend, `banca-selo-design` nas telas.
 
 ### O "antes" quando a tarefa já terminou
 
@@ -56,7 +56,7 @@ Pare antes da 4ª também se duas rodadas seguidas não subirem nenhuma nota: o 
 
 ## 2. Ferramentas
 
-Scripts em `${CLAUDE_SKILL_DIR}/scripts/` (`${CLAUDE_SKILL_DIR}` = a pasta deste `SKILL.md`; se a variável não expandir, use o caminho real, ex.: `~/.claude/skills/contrato-de-backend`). Só precisam de Node 18+, sem instalação. Rodar sempre na raiz do projeto.
+Scripts em `${CLAUDE_SKILL_DIR}/scripts/` (`${CLAUDE_SKILL_DIR}` = a pasta deste `SKILL.md`; se a variável não expandir, use o caminho real, ex.: `~/.claude/skills/banca-selo-backend`). Só precisam de Node 18+, sem instalação. Rodar sempre na raiz do projeto.
 
 ### Checar
 

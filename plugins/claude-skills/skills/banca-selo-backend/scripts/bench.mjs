@@ -69,7 +69,7 @@ if (o.compare) {
   for (const crit of Object.keys(B.notas)) linhas.push(`nota ${crit}: ${A.notas[crit] ? A.notas[crit].nota : '-'} -> ${B.notas[crit].nota}`);
   const out = path.join(path.dirname(path.resolve(fb)), 'compare.json');
   fs.writeFileSync(out, JSON.stringify({ antes: fa, depois: fb, limiarPct: limiar, regressao: regress.join('; ') || null, notas: B.notas, linhas }, null, 2));
-  L('\nCONTRATO DE BACKEND — bench antes x depois\n');
+  L('\nBANCA-SELO BACKEND — bench antes x depois\n');
   linhas.forEach((x) => L(x));
   L(`\n${regress.length} regressao(oes) de latencia alem do ruido`);
   L(`relatorio: ${path.relative(process.cwd(), out)}  (passe para check.mjs --bench)\n`);
@@ -169,7 +169,7 @@ async function nivel(r, c, dur, maxReq = MAX_REQ) {
 }
 
 // ---------- execucao ----------
-L(`\nCONTRATO DE BACKEND — bench em ${base}: ${rotas.length} rota(s), niveis c=${niveis.join(',')}, ${DUR / 1000} s cada`);
+L(`\nBANCA-SELO BACKEND — bench em ${base}: ${rotas.length} rota(s), niveis c=${niveis.join(',')}, ${DUR / 1000} s cada`);
 L(`servidor: ${pid ? 'PID ' + pid : 'processo nao achado (recursos nao medidos; use --pid)'}\n`);
 const sampler = amostrador(pid);
 // log do servidor (stdout/stderr redirecionado para um arquivo): le so o que entrar durante o bench

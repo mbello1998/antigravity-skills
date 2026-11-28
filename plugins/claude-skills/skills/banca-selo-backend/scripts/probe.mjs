@@ -83,7 +83,7 @@ if (o.compare) {
   const out = path.join(path.dirname(path.resolve(fb)), 'compare.json');
   const quebras = res.reduce((n, r) => n + r.quebra.length, 0);
   fs.writeFileSync(out, JSON.stringify({ antes: fa, depois: fb, quebras, rotas: res }, null, 2));
-  L('\nCONTRATO DE BACKEND — antes x depois\n');
+  L('\nBANCA-SELO BACKEND — antes x depois\n');
   for (const r of res) {
     L(r.rota);
     r.quebra.forEach((x) => L(`  QUEBRA  ${x}`));
@@ -104,7 +104,7 @@ const outDir = path.resolve(o.out && o.out !== true ? o.out : 'out/probe');
 
 const resultado = { data: new Date().toISOString(), url: base, n: N, rotas: {} };
 const agent = new (new URL(base).protocol === 'https:' ? https : http).Agent({ keepAlive: true, maxSockets: 1 });
-L(`\nCONTRATO DE BACKEND — medindo ${rotas.length} rota(s) em ${base} (${N}x cada)\n`);
+L(`\nBANCA-SELO BACKEND — medindo ${rotas.length} rota(s) em ${base} (${N}x cada)\n`);
 for (const r of rotas) {
   const method = r.method, key = `${method} ${r.path}`;
   const tempos = []; let status = null, ct = null, formato = null, falhas = 0, erro = null, bytes = null;

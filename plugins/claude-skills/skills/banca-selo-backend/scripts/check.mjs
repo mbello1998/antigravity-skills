@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checagens automaticas do contrato de backend. Rodar ANTES de dar nota.
+// Checagens automaticas da banca-selo · backend. Rodar ANTES de dar nota.
 //
 //   node check.mjs                      # detecta a stack, roda o que o projeto ja tem, varre o diff
 //   node check.mjs --base main          # diff contra o merge-base com main
@@ -137,7 +137,7 @@ if (stacks.includes('rust')) {
 
 // Rust/Go compilam no mesmo diretorio de build: em paralelo um trava o outro. Lá, 1 por vez.
 const paralelo = stacks.some((s) => s === 'rust' || s === 'go') ? 1 : jobs;
-console.error(`\nCONTRATO DE BACKEND — rodando ${plano.filter((p) => p.c && !skip.has(p.etapa)).length} etapa(s), ${paralelo} por vez\n`);
+console.error(`\nBANCA-SELO BACKEND — rodando ${plano.filter((p) => p.c && !skip.has(p.etapa)).length} etapa(s), ${paralelo} por vez\n`);
 
 async function rodar({ etapa: nome, stack, c: c0 }) {
   let c = c0;
@@ -318,7 +318,7 @@ fs.writeFileSync(outFile, JSON.stringify(report, null, 2));
 
 // ---------- resumo ----------
 const L = (s) => console.log(s);
-L('\nCONTRATO DE BACKEND — checagens automaticas\n');
+L('\nBANCA-SELO BACKEND — checagens automaticas\n');
 L(`stack ............ ${stacks.join(', ') || 'nao reconhecida'}`);
 L(`varredura ........ ${modo}, ${varrer.length} arquivo(s)`);
 L('');
