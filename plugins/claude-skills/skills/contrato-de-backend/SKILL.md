@@ -73,7 +73,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --src src --full   # sem git ou pro
 - Cada etapa sai como `passou`, `falhou`, `nao-configurado` ou `nao-verificado` (ex.: audit offline). **"Não configurado" nunca conta como passou.**
 - Varre só as linhas adicionadas no diff, ignorando mudança só de indentação (dívida antiga não trava a tarefa nova). `--base main` compara com o merge-base, como `git diff main...HEAD`; ref inexistente para com erro.
   - **Tetos:** segredo no código (o valor nunca é impresso), `.env` ou arquivo de credencial (`client_secret*.json`, `token.json`, `*.pem`, `cookies.txt`, `id_rsa`...) fora do `.gitignore`, sobra de debug (`console.log`, `print(`, `debugger`, `pdb`, `dbg!`...), marcador de conflito de merge.
-  - Em arquivo de CLI/script (`argparse`, `click`, `sys.argv`, shebang, pasta `bin/`/`scripts/`), `print`/`console.log` é o produto: vira suspeita, não teto.
+  - Em arquivo de CLI/script (`argparse`, `click`, `sys.argv`, shebang, pasta `bin/`/`scripts/`, ou `if __name__ == "__main__"` sem subir servidor), `print`/`console.log` é o produto: vira suspeita, não teto.
   - **Suspeitas** (não limitam nota, vão pro avaliador): SQL montado com string, `catch`/`except` vazio, HTTP sem timeout (`requests`, `httpx`, `urlopen`, `http.Get`), subprocesso sem timeout, conexão aberta por chamada (sem pool), sleep bloqueante, TODO novo, CORS `*`, TLS desligado, `eval`/`exec`/`shell=True`.
   - Falso positivo: comentário `contrato:ok` na linha. Use pouco e só com motivo.
 - Saída: resumo no console, `out/check-backend.json` e código de saída 1 se algum critério ficou limitado.

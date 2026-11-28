@@ -181,6 +181,10 @@ const DEBUG = [
 ];
 // CLI/script: saida no console e o produto, nao sobra de debug (vira suspeita, nao teto)
 const CLI = /\bargparse\b|\bimport click\b|\bimport typer\b|\bsys\.argv\b|\bcommander\b|\byargs\b|process\.argv|^#!/m;
+// script rodado direto (__main__) que NAO sobe servidor tambem e CLI: o print e a saida pro usuario
+const MAIN = /^if __name__ == ["']__main__["']\s*:/m;
+const SERVIDOR = /serve_forever|HTTPServer|TCPServer|\.listen\(|app\.run\(|uvicorn|createServer|gunicorn|web\.run_app/;
+const ehScriptCli = (txt) => CLI.test(txt.slice(0, 4000)) || (MAIN.test(txt) && !SERVIDOR.test(txt));
 const CLI_PATH = /(^|[\\/])(bin|scripts?|cli|cmd|tools?)[\\/]/i;
 const CONFLICT = /^(<{7}|>{7})( |$)|^={7}$/;
 
@@ -226,7 +230,7 @@ if (!skip.has('varredura')) {
     if (novas && !novas.size) continue; // nada adicionado neste arquivo
     const txt = readText(f);
     if (txt.includes('\u0000')) continue; // binario
-    const ehTeste = TEST.test(f), ehCli = CLI_PATH.test(f) || CLI.test(txt.slice(0, 4000));
+    const ehTeste = TEST.test(f), ehCli = CLI_PATH.test(f) || ehScriptCli(txt);
     const limpa = (l) => (SECRETS.some(([, re]) => re.test(l)) ? '(linha omitida: parece ter segredo)' : l.trim().slice(0, 120));
     const ls = txt.split(/\r?\n/);
     const idx = novas ? [...novas].filter((n) => n <= ls.length) : ls.map((_, i) => i + 1);

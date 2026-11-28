@@ -175,7 +175,13 @@ await new Promise((r) => setTimeout(r, pid ? 1200 : 0)); // linha de base em rep
 const resultado = { data: new Date().toISOString(), url: base, niveis, duracaoS: DUR / 1000, pid, rotas: {} };
 for (const r of rotas) {
   const key = `${r.method} ${r.path}`;
-  await req(r, 1); await req(r, 1); // aquecimento
+  // aquecimento; servidor fora do ar ou porta errada: para aqui em vez de martelar por varios segundos
+  const aq = await req(r, 1); await req(r, 1);
+  if (aq.erro && /ECONNREFUSED|ENOTFOUND|EHOSTUNREACH|HPE_/.test(aq.erro)) {
+    sampler.parar();
+    console.error(`\n${key}: ${aq.erro} - o servidor em ${base} nao respondeu HTTP. Confira se ele subiu (e o log dele) e a porta.\n`);
+    process.exit(2);
+  }
   // nivel 1 em rodadas: o espalhamento entre elas e o ruido da maquina
   const rod = [];
   for (let i = 0; i < ROUNDS; i++) rod.push(await nivel(r, 1, DUR / ROUNDS));
