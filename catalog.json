@@ -175,6 +175,7 @@
    "about": "Auditoria de codebase, React, MCP, refatoração segura",
    "skills": [
     "agent-sdk-new-app",
+    "banca-selo-auditoria",
     "banca-selo-backend",
     "build-mcp-app",
     "build-mcp-server",
@@ -318,6 +319,11 @@
    "plugin": "claude-skills",
    "group": "audio-video",
    "summary": "Transcreve e corta vídeo pelo que é falado."
+  },
+  "banca-selo-auditoria": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Banca avaliadora universal de auditoria (selo só com notas 8+): segurança OWASP/sharp edges, supply chain (lockfiles/pinagem/scripts), arquitetura (ciclos/hotspots/duplicação), CI/Docker e verificação anti-falso-positivo (fp-check). Zero dependências."
   },
   "banca-selo-backend": {
    "plugin": "claude-skills",

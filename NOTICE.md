@@ -16,6 +16,7 @@ Tudo aqui foi convertido do Claude Code para o Antigravity. O texto das skills Ã
 | `audio-editing` | `claude-skills` | [guia-matthieu/clawfu-skills](https://github.com/guia-matthieu/clawfu-skills) | MIT |
 | `auto-editor` | `claude-skills` | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense |
 | `auto-editor-transcribe` | `claude-skills` | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense |
+| `banca-selo-auditoria` | `claude-skills` | [autoral (mbello1998)](https://github.com/mbello1998) | MIT |
 | `banca-selo-backend` | `claude-skills` | [autoral (mbello1998)](https://github.com/mbello1998) | MIT |
 | `banca-selo-design` | `claude-skills` | [autoral (mbello1998)](https://github.com/mbello1998) | MIT |
 | `brainstorming` | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |

@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="Antigravity Skills" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-143-7c3aed?style=for-the-badge">
+  <img src="https://img.shields.io/badge/skills-144-7c3aed?style=for-the-badge">
   <img src="https://img.shields.io/badge/subagents-26-0ea5e9?style=for-the-badge">
   <img src="https://img.shields.io/badge/plugins-5-22c55e?style=for-the-badge">
   <img src="https://img.shields.io/badge/Antigravity-ready-f59e0b?style=for-the-badge">
@@ -13,7 +13,7 @@
 
 <p align="center">Criado por <a href="https://github.com/mbello1998"><b>SKL Developers</b></a></p>
 
-<p align="center"><b>143 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
+<p align="center"><b>144 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
 
 ---
 
@@ -30,7 +30,7 @@ Este repositório reúne as skills que eu uso no **Claude Code**, já convertida
 
 ```mermaid
 flowchart LR
-  R[antigravity-skills] --> CS[claude-skills<br/>115 skills · 24 agents]
+  R[antigravity-skills] --> CS[claude-skills<br/>116 skills · 24 agents]
   R --> SP[superpowers<br/>15 skills · hook SessionStart]
   R --> BP[blueprint-studio<br/>4 skills · MCP · 2 agents]
   R --> MS[motion-studio<br/>9 skills · HyperFrames]
@@ -92,7 +92,7 @@ No Windows também dá para usar `.\install.ps1 --group audio-video`; no macOS/L
 | 🌐 | `netlify` | 15 | — |
 | 🔍 | `navegador` | 7 | — |
 | 🪨 | `caveman` | 23 | — |
-| 🛠️ | `codigo` | 14 | — |
+| 🛠️ | `codigo` | 15 | — |
 | 📄 | `documentos` | 6 | — |
 | 🧩 | `skills-memoria` | 11 | `better-portuguese` |
 | 🎧 | `audio-video` | 6 | `video-trimming` |
@@ -132,7 +132,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 | 🌐 | [Netlify e deploy](#netlify-e-deploy) | 15 |
 | 🔍 | [Navegador e debug web](#navegador-e-debug-web) | 7 |
 | 🪨 | [Caveman (economia de tokens)](#caveman-economia-de-tokens) | 23 |
-| 🛠️ | [Código e arquitetura](#codigo-e-arquitetura) | 14 |
+| 🛠️ | [Código e arquitetura](#codigo-e-arquitetura) | 15 |
 | 📄 | [Documentos e dados](#documentos-e-dados) | 6 |
 | 🧩 | [Skills, memória e pesquisa](#skills-memoria-e-pesquisa) | 11 |
 | 🎧 | [Áudio e vídeo](#audio-e-video) | 6 |
@@ -1359,6 +1359,17 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📦 Plugin: `claude-skills` · 📜 Licença: Apache-2.0 · 🔗 Origem: [agent-sdk-dev (Anthropic)](https://github.com/anthropics/claude-plugins-official)
 - 📝 Descrição original: Create and setup a new Claude Agent SDK application
 - 📂 [`plugins/claude-skills/skills/agent-sdk-new-app/SKILL.md`](plugins/claude-skills/skills/agent-sdk-new-app/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>banca-selo-auditoria</code></b> — Banca avaliadora universal de auditoria (selo só com notas 8+): segurança OWASP/sharp edges, supply chain (lockfiles/pinagem/scripts), arquitetura (ciclos/hotspots/duplicação), CI/Docker e verificação anti-falso-positivo (fp-check). Zero dependências.</summary>
+
+> 💬 **Exemplo:** _"Audita este repositório inteiro na banca-selo."_
+
+- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
+- 📝 Descrição original: Banca-selo de auditoria universal (irmã da banca-selo-design e banca-selo-backend) — audita qualquer repositório ou linguagem (Node/TS, Python, Go, Rust, Java, C#, PHP, Ruby, Swift, Docker/CI/IaC, monorepos) combinando checagens automáticas (segredos, sharp edges, supply chain, arquitetura/ciclos/duplicação, higiene de repo e infra), verificação anti-falso-positivo (source-to-sink) e rubrica 4/6/8/10 com avaliador independente; só dá o selo de entrega quando todas as notas chegam a 8+. Zero dependências, só Node 18+. Use quando o usuário pedir "audita o projeto", "auditoria completa", "auditor
+- 📂 [`plugins/claude-skills/skills/banca-selo-auditoria/SKILL.md`](plugins/claude-skills/skills/banca-selo-auditoria/SKILL.md)
 
 </details>
 
