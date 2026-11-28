@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="Antigravity Skills" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-142-7c3aed?style=for-the-badge">
+  <img src="https://img.shields.io/badge/skills-143-7c3aed?style=for-the-badge">
   <img src="https://img.shields.io/badge/subagents-26-0ea5e9?style=for-the-badge">
   <img src="https://img.shields.io/badge/plugins-5-22c55e?style=for-the-badge">
   <img src="https://img.shields.io/badge/Antigravity-ready-f59e0b?style=for-the-badge">
@@ -13,7 +13,7 @@
 
 <p align="center">Criado por <a href="https://github.com/mbello1998"><b>SKL Developers</b></a></p>
 
-<p align="center"><b>142 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
+<p align="center"><b>143 skills</b> · <b>26 subagents</b> · <b>5 plugins</b> · tabela de tradução Claude → Antigravity sempre ativa</p>
 
 ---
 
@@ -30,7 +30,7 @@ Este repositório reúne as skills que eu uso no **Claude Code**, já convertida
 
 ```mermaid
 flowchart LR
-  R[antigravity-skills] --> CS[claude-skills<br/>114 skills · 24 agents]
+  R[antigravity-skills] --> CS[claude-skills<br/>115 skills · 24 agents]
   R --> SP[superpowers<br/>15 skills · hook SessionStart]
   R --> BP[blueprint-studio<br/>4 skills · MCP · 2 agents]
   R --> MS[motion-studio<br/>9 skills · HyperFrames]
@@ -92,7 +92,7 @@ No Windows também dá para usar `.\install.ps1 --group audio-video`; no macOS/L
 | 🌐 | `netlify` | 15 | — |
 | 🔍 | `navegador` | 7 | — |
 | 🪨 | `caveman` | 23 | — |
-| 🛠️ | `codigo` | 13 | — |
+| 🛠️ | `codigo` | 14 | — |
 | 📄 | `documentos` | 6 | — |
 | 🧩 | `skills-memoria` | 11 | `better-portuguese` |
 | 🎧 | `audio-video` | 6 | `video-trimming` |
@@ -132,7 +132,7 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 | 🌐 | [Netlify e deploy](#netlify-e-deploy) | 15 |
 | 🔍 | [Navegador e debug web](#navegador-e-debug-web) | 7 |
 | 🪨 | [Caveman (economia de tokens)](#caveman-economia-de-tokens) | 23 |
-| 🛠️ | [Código e arquitetura](#codigo-e-arquitetura) | 13 |
+| 🛠️ | [Código e arquitetura](#codigo-e-arquitetura) | 14 |
 | 📄 | [Documentos e dados](#documentos-e-dados) | 6 |
 | 🧩 | [Skills, memória e pesquisa](#skills-memoria-e-pesquisa) | 11 |
 | 🎧 | [Áudio e vídeo](#audio-e-video) | 6 |
@@ -1425,6 +1425,17 @@ Cada skill traz um resumo, um exemplo de pedido e, ao abrir, a descrição origi
 - 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: cartographer plugin (Roei Michael)
 - 📝 Descrição original: Build the dependency + call graph + Mermaid diagrams only — no review subagents, no cost.
 - 📂 [`plugins/claude-skills/skills/cartographer-map/SKILL.md`](plugins/claude-skills/skills/cartographer-map/SKILL.md)
+
+</details>
+
+<details>
+<summary><b><code>contrato-de-backend</code></b> — Padrão de entrega de backend: testes, tipos, lint, audit e segredos no diff limitam a nota; antes/depois das rotas acusa quebra de contrato; rubrica 4/6/8/10 e avaliador separado. Sem dependências.</summary>
+
+> 💬 **Exemplo:** _"Aplica o contrato de backend nesse endpoint."_
+
+- 📦 Plugin: `claude-skills` · 📜 Licença: MIT · 🔗 Origem: [autoral (mbello1998)](https://github.com/mbello1998)
+- 📝 Descrição original: Contrato de qualidade para código de backend — API, serviço, worker, script, CLI, migração — sem quebrar o que funciona. Checagens automáticas (testes, tipos, lint, audit de dependências, segredos e sobras de debug no diff) limitam as notas; rubrica com âncoras 4/6/8/10; avaliador separado que só vê o diff e os relatórios; antes/depois das rotas (status, formato da resposta, latência p50/p95) acusa quebra de contrato; modo rápido para ajustes e completo (máx. 4 rodadas) para features novas. Sem dependências, só Node 18+. Use ao terminar trabalho de backend (endpoint, regra de negócio, banco, i
+- 📂 [`plugins/claude-skills/skills/contrato-de-backend/SKILL.md`](plugins/claude-skills/skills/contrato-de-backend/SKILL.md)
 
 </details>
 

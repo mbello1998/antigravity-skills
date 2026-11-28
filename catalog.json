@@ -181,6 +181,7 @@
     "cartographer",
     "cartographer-audit",
     "cartographer-map",
+    "contrato-de-backend",
     "omniout",
     "omniout-add-fallback",
     "vercel-composition-patterns",
@@ -457,6 +458,11 @@
    "plugin": "claude-skills",
    "group": "skills-memoria",
    "summary": "Analisa o código e recomenda automações: hooks, subagents, skills, MCP."
+  },
+  "contrato-de-backend": {
+   "plugin": "claude-skills",
+   "group": "codigo",
+   "summary": "Padrão de entrega de backend: testes, tipos, lint, audit e segredos no diff limitam a nota; antes/depois das rotas acusa quebra de contrato; rubrica 4/6/8/10 e avaliador separado. Sem dependências."
   },
   "contrato-de-estilo": {
    "plugin": "claude-skills",
