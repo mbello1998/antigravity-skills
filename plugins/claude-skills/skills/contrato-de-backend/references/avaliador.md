@@ -9,9 +9,11 @@ Quem fez o código não dá a nota final. No modo completo, a nota vem de um ava
 - **Sem subagente disponível:** dar a nota você mesmo com a rubrica e marcar a tabela como **"autoavaliação"** na entrega.
 
 Antes de chamar:
-- Salvar o diff: `git diff <base> > out/diff.patch` (com `--base main`, use `git diff main...HEAD` mais `git diff` do que não foi commitado).
+- Salvar o diff **sem mudança só de espaço**: `git diff -w <base> > out/diff.patch` (com `--base main`: `git diff -w main...HEAD` mais `git diff -w` do que não foi commitado). Código reindentado (bloco que entrou num `with`/`try`) infla o diff e deixa o avaliador mais lento sem mudar nada.
 - Listar os arquivos novos: `git ls-files --others --exclude-standard`. **Não** usar `git add -N`: mexe no índice do usuário.
 - Rodar `probe.mjs --compare`, `bench.mjs` e `check.mjs --probe ... --bench ...`. Sem isso os tetos medidos não entram.
+
+Para o avaliador ser rápido: passe só os caminhos (ele lê o que precisar), nunca cole conteúdo no prompt; e diga quais arquivos do diff são de interface para ele pular.
 
 Preencha os campos entre `<>` com caminhos absolutos. Não acrescente explicações sobre o que você mudou nem por quê: isso contamina a nota.
 

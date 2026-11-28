@@ -66,7 +66,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --base main  # diff contra outro re
 node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --src src --full   # sem git ou projeto inteiro
 ```
 
-- Detecta a stack (Node, Python, Go, Rust) e roda **só o que o projeto já tem**: testes, tipos, lint, audit. Não instala nada. As etapas rodam em paralelo (`--jobs 3`; Go/Rust uma por vez); o audit fica em cache por 24 h pela hash do lockfile (`--no-cache` refaz).
+- Detecta a stack (Node, Python, Go, Rust) e roda **só o que o projeto já tem**: testes, tipos, lint, audit. Não instala nada. As etapas rodam em paralelo (`--jobs 3`; Go/Rust uma por vez); o audit fica em cache por 24 h pela hash do lockfile, e testes/tipos/lint ficam em cache pela impressão digital do código: rodar o check de novo sem mudar nenhum arquivo leva menos de 1 s (`--no-cache` refaz tudo).
   - Node: scripts `test`, `typecheck`/`tsc --noEmit`, `lint` do `package.json`; `npm audit`.
   - Python: `pytest` (respeita `pytest.ini`/`testpaths`; sem config, roda só `tests/` e avisa dos `test_*.py` soltos na raiz, que costumam ser E2E), `mypy`/`pyright`, `ruff`/`flake8` (se configurados); `pip-audit` se instalado.
   - Go: `go test`, `go vet`, `golangci-lint`, `govulncheck`. Rust: `cargo test`, `check`, `clippy`, `audit`.
@@ -104,7 +104,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/bench.mjs" --url http://localhost:3000 --route
 node "${CLAUDE_SKILL_DIR}/scripts/bench.mjs" --compare out/bench/before.json out/bench/after.json
 ```
 
-- Por rota, em cada nível de concorrência (`--c 1,10`, `--duration 4` s cada): p50/p95/p99, vazão, erros, timeouts, 5xx/429, reuso de conexão (keep-alive), versão HTTP, compressão, cabeçalhos de cache.
+- Por rota, em cada nível de concorrência (`--c 1,10`), até `--max-req 600` requisições ou `--duration 4` s, o que vier primeiro (rota rápida mede em fração de segundo): p50/p95/p99, vazão, erros, timeouts, 5xx/429, reuso de conexão (keep-alive), versão HTTP, compressão, cabeçalhos de cache.
 - Saída no console: suba o servidor com stdout/stderr num arquivo (`python server.py > out/server.log 2>&1`) e passe `--log out/server.log`. O bench lê só o que entrou durante a carga e pontua linhas por requisição, stack traces, segredos no log (valor omitido), repetição, data/hora e nível, linhas gigantes.
 - Do processo do servidor (achado pela porta; ou `--pid`): CPU média, memória (início, pico, depois do repouso), threads e handles. Crescimento que não volta = suspeita de vazamento.
 - Gera `notas.desempenho`, `notas.conectividade-recursos` e `notas.console` (1–10, com motivos) pelas faixas da rubrica. Orçamentos: `--budget-p95 200` ms, `--budget-mem 512` MB; ajuste ao que o produto promete.
@@ -190,6 +190,8 @@ Ordem padrão: A → B → C → D.
 5. Só então apresentar, com a tabela de notas final, o resultado do `check.mjs` (passou ou o que ficou, incluindo o que saiu como `nao-configurado`/`nao-verificado`) e o resumo do `--compare`. Dizer quem deu a nota (avaliador ou autoavaliação).
 
 ## 7. Regras gerais
+
+- **Ordem rápida por rodada:** suba o servidor uma vez e rode `probe` e `bench` em sequência nele; o `check` reaproveita o cache se o código não mudou desde a última execução. Não rode o check (testes) junto com o bench: os dois disputam CPU e o bench mede errado.
 
 - **Saída limpa e objetiva, inclusive a sua.** Os scripts mostram no terminal só o resumo (uma linha por etapa ou critério, tetos e motivos) e guardam o detalhe no JSON de `out/`. Na entrega, faça igual: tabela de notas, uma linha por critério, o que travou e o que falta. Nada de colar log inteiro; cite o arquivo e a linha.
 

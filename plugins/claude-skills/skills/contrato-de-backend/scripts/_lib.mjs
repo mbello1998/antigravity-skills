@@ -236,3 +236,26 @@ export const SECRETS = [
   ['segredo-literal', /\b(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret|senha)\b["']?\s*[:=]\s*["'][^"'\s$<{]{8,}["']/i],
 ];
 export const PLACEHOLDER = /(?:x{4,}|\*{3,}|changeme|change_me|example|exemplo|placeholder|your[_-]|seu[_-]|<[^>]+>|dummy|fake|redacted|\.\.\.)/i;
+
+// ---------- impressao digital do codigo (cache das etapas do check) ----------
+// Muda quando qualquer arquivo rastreado/alterado/novo muda. Barato: so HEAD + stat dos alterados.
+import crypto from 'node:crypto';
+export function fingerprint(roots = ['.']) {
+  const h = crypto.createHash('sha1');
+  const head = spawnSync('git', [...G, 'rev-parse', 'HEAD'], { encoding: 'utf8' });
+  if (head.status === 0) {
+    h.update(head.stdout.trim());
+    const st = spawnSync('git', [...G, 'status', '--porcelain=v1', '-z', '--untracked-files=all'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    // out/ e caches de ferramenta mudam a cada execucao: fora da impressao digital
+    const ents = (st.stdout || '').split('\0').filter((e) => e && !/^...(out\/|(.*\/)?(__pycache__|\.pytest_cache|\.mypy_cache|\.ruff_cache)\/)/.test(e)).sort();
+    const root = spawnSync('git', [...G, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).stdout.trim();
+    for (const e of ents) {
+      const f = path.join(root, e.slice(3));
+      h.update(e);
+      try { const s = fs.statSync(f); h.update(`${s.size}:${s.mtimeMs}`); } catch { h.update('x'); }
+    }
+  } else {
+    for (const f of walk(roots).sort()) { try { const s = fs.statSync(f); h.update(`${f}:${s.size}:${s.mtimeMs}`); } catch {} }
+  }
+  return h.digest('hex').slice(0, 16);
+}

@@ -25,7 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { args, list, mkdir, exists, readJson, readText, tail, run, runAsync, has, gitInfo, changes, ignored, walk, SECRETS, PLACEHOLDER } from './_lib.mjs';
+import { args, list, mkdir, exists, readJson, readText, tail, run, runAsync, has, gitInfo, changes, ignored, walk, SECRETS, PLACEHOLDER, fingerprint } from './_lib.mjs';
 
 const t0 = Date.now();
 const o = args();
@@ -139,10 +139,20 @@ if (stacks.includes('rust')) {
 const paralelo = stacks.some((s) => s === 'rust' || s === 'go') ? 1 : jobs;
 console.error(`\nCONTRATO DE BACKEND — rodando ${plano.filter((p) => p.c && !skip.has(p.etapa)).length} etapa(s), ${paralelo} por vez\n`);
 
-async function rodar({ etapa: nome, stack, c }) {
+async function rodar({ etapa: nome, stack, c: c0 }) {
+  let c = c0;
   if (skip.has(nome)) return { etapa: nome, stack, comando: c ? c.label : null, status: 'pulado' };
   if (!c) return { etapa: nome, stack, comando: null, status: 'nao-configurado' };
-  if (c.cache) { console.error(`  ${nome} (${stack}): ${c.label} ... ${c.cache.status} (cache)`); return { etapa: nome, stack, comando: c.label, status: c.cache.status, cache: true, extra: c.cache.extra, saida: c.cache.saida }; }
+  // testes/tipos/lint: mesmo codigo (impressao digital) e mesmo comando = mesmo resultado.
+  // No ciclo o check roda 2-3x seguidas sem mudar codigo (antes/depois do probe e do bench).
+  if (!c.cache && !o['no-cache'] && nome !== 'audit') {
+    const fp = (rodar.fp ||= fingerprint(list(o.src, ['.'])));
+    const f = path.join(cacheDir, `etapa-${crypto.createHash('sha1').update(fp + stack + c.label).digest('hex').slice(0, 16)}.json`);
+    const hit = readJson(f);
+    if (hit && Date.now() - hit.t < 864e5) c = { ...c, cache: hit };
+    else c = { ...c, salvarCache: f };
+  }
+  if (c.cache) { console.error(`  ${nome} (${stack}): ${c.label} ... ${c.cache.status} (cache: codigo igual ao da ultima execucao)`); return { etapa: nome, stack, comando: c.label, status: c.cache.status, cache: true, extra: c.cache.extra, saida: c.cache.saida, nota: c.nota }; }
   const r = await runAsync(c.cmd, c.args, { timeout });
   let status = r.code === 0 ? 'passou' : 'falhou';
   if (r.naoAchou && !r.timeout) status = 'nao-configurado';
@@ -150,7 +160,7 @@ async function rodar({ etapa: nome, stack, c }) {
   if (/pytest/.test(c.label) && r.code === 5) status = 'nao-configurado'; // nenhum teste coletado
   const res = { etapa: nome, stack, comando: c.label, status, ms: r.ms, timeout: r.timeout || undefined, saida: status === 'passou' ? undefined : tail(r.out), extra: c.extra && c.extra(r), nota: c.nota };
   console.error(`  ${nome} (${stack}): ${c.label} ... ${status}${r.timeout ? ' (estourou ' + timeout / 1000 + ' s)' : ''} (${(r.ms / 1000).toFixed(1)} s)`);
-  if (c.salvarCache && (status === 'passou' || status === 'falhou')) { mkdir(cacheDir); fs.writeFileSync(c.salvarCache, JSON.stringify({ t: Date.now(), status, extra: res.extra, saida: res.saida })); }
+  if (c.salvarCache && !r.timeout && (status === 'passou' || status === 'falhou')) { mkdir(cacheDir); fs.writeFileSync(c.salvarCache, JSON.stringify({ t: Date.now(), status, extra: res.extra, saida: res.saida })); }
   return res;
 }
 const etapas = new Array(plano.length);

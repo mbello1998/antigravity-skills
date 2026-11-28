@@ -12,6 +12,7 @@
 //
 // Opcoes: --c <niveis> (padrao 1,10), --duration <s> por nivel (padrao 4), --rounds <n> rodadas no
 //         nivel 1 para medir ruido (padrao 3), --timeout <ms> por requisicao (padrao 10000),
+//         --max-req <n> requisicoes por nivel (padrao 600; para no que vier primeiro com --duration),
 //         --budget-p95 <ms> (padrao 200), --budget-mem <MB> (padrao 512), --pid <pid>, --no-recursos,
 //         --log <arquivo> (stdout/stderr do servidor: pontua a saida no console - ruido, stack trace,
 //         segredo, repeticao, data/hora e nivel),
@@ -80,6 +81,7 @@ const { base, rotas, headers } = routesFrom(o, 100);
 const niveis = list(o.c, ['1', '10']).map(Number).filter((n) => n > 0).sort((a, b) => a - b);
 if (niveis[0] !== 1) niveis.unshift(1); // nivel 1 e a referencia de latencia
 const DUR = (Number(o.duration) || 4) * 1000, ROUNDS = Math.max(1, Number(o.rounds) || 3), TO = Number(o.timeout) || 10000;
+const MAX_REQ = Math.max(50, Number(o["max-req"]) || 600); // por nivel (o nivel 1 divide entre as rodadas)
 const BUDGET = Number(o['budget-p95']) || 200, BUDGET_MEM = Number(o['budget-mem']) || 512;
 const label = o.label && o.label !== true ? String(o.label) : 'run';
 const outDir = path.resolve(o.out && o.out !== true ? o.out : 'out/bench');
@@ -99,16 +101,16 @@ function pidDaPorta(port) {
 const port = Number(U.port) || (U.protocol === 'https:' ? 443 : 80);
 const pid = o['no-recursos'] ? null : Number(o.pid) || pidDaPorta(port);
 
-// amostrador: um processo so, imprime "cpuSeg memBytes threads handles" a cada 500 ms
+// amostrador: um processo so, imprime "cpuSeg memBytes threads handles" a cada 250 ms
 function amostrador(p) {
   const amostras = [];
   if (!p) return { amostras, parar: () => {} };
   let child;
   if (WIN) {
-    const ps = `$ErrorActionPreference='Stop';while($true){try{$x=Get-Process -Id ${p};"$($x.CPU) $($x.WorkingSet64) $($x.Threads.Count) $($x.HandleCount)"}catch{"fim";exit};Start-Sleep -Milliseconds 500}`;
+    const ps = `$ErrorActionPreference='Stop';while($true){try{$x=Get-Process -Id ${p};"$($x.CPU) $($x.WorkingSet64) $($x.Threads.Count) $($x.HandleCount)"}catch{"fim";exit};Start-Sleep -Milliseconds 250}`;
     child = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps], { windowsHide: true });
   } else {
-    child = spawn('sh', ['-c', `while kill -0 ${p} 2>/dev/null; do ps -o time=,rss=,nlwp= -p ${p} 2>/dev/null || ps -o time=,rss= -p ${p}; sleep 0.5; done`]);
+    child = spawn('sh', ['-c', `while kill -0 ${p} 2>/dev/null; do ps -o time=,rss=,nlwp= -p ${p} 2>/dev/null || ps -o time=,rss= -p ${p}; sleep 0.25; done`]);
   }
   let buf = '';
   child.stdout.on('data', (d) => {
@@ -147,9 +149,12 @@ function req(r, c) {
 }
 
 // ---------- um nivel de carga ----------
-async function nivel(r, c, dur) {
-  const fim = Date.now() + dur, res = [];
-  await Promise.all(Array.from({ length: c }, async () => { while (Date.now() < fim) res.push(await req(r, c)); }));
+// para no que vier primeiro: tempo ou numero de requisicoes (p95 fica estavel com algumas centenas;
+// rota rapida batia 14 mil requisicoes por nivel sem ganhar precisao nenhuma)
+async function nivel(r, c, dur, maxReq = MAX_REQ) {
+  const t0 = Date.now(), fim = t0 + dur, res = [];
+  await Promise.all(Array.from({ length: c }, async () => { while (Date.now() < fim && res.length < maxReq) res.push(await req(r, c)); }));
+  dur = Math.max(1, Date.now() - t0); // vazao sobre o tempo real
   const ok = res.filter((x) => !x.erro && x.status < 500 && x.status !== 429);
   const tempos = ok.map((x) => x.ms);
   return {
@@ -171,7 +176,7 @@ const sampler = amostrador(pid);
 const logPath = o.log && o.log !== true ? path.resolve(String(o.log)) : null;
 const logIni = logPath && fs.existsSync(logPath) ? fs.statSync(logPath).size : 0;
 if (logPath && !fs.existsSync(logPath)) console.error(`--log: ${logPath} nao existe; a saida no console nao sera medida`);
-await new Promise((r) => setTimeout(r, pid ? 1200 : 0)); // linha de base em repouso
+await new Promise((r) => setTimeout(r, pid ? 700 : 0)); // linha de base em repouso
 const resultado = { data: new Date().toISOString(), url: base, niveis, duracaoS: DUR / 1000, pid, rotas: {} };
 for (const r of rotas) {
   const key = `${r.method} ${r.path}`;
@@ -184,7 +189,7 @@ for (const r of rotas) {
   }
   // nivel 1 em rodadas: o espalhamento entre elas e o ruido da maquina
   const rod = [];
-  for (let i = 0; i < ROUNDS; i++) rod.push(await nivel(r, 1, DUR / ROUNDS));
+  for (let i = 0; i < ROUNDS; i++) rod.push(await nivel(r, 1, DUR / ROUNDS, Math.ceil(MAX_REQ / ROUNDS)));
   const tempos1 = rod.flatMap((x) => (x.p95 != null ? [x.p95] : []));
   const junto = rod.reduce((a, x) => ({ ...x, n: a.n + x.n, erros: a.erros + x.erros, timeouts: a.timeouts + x.timeouts, s5xx: a.s5xx + x.s5xx, s429: a.s429 + x.s429 }), { n: 0, erros: 0, timeouts: 0, s5xx: 0, s429: 0 });
   junto.p95 = pct(tempos1, 0.5); junto.rps = Math.round(rod.reduce((s, x) => s + x.rps, 0) / rod.length * 10) / 10;
@@ -199,7 +204,7 @@ for (const r of rotas) {
   for (const n of row.niveis) L(`  c=${String(n.c).padEnd(3)} ${String(n.rps).padStart(7)} req/s  p50 ${n.p50 ?? '-'}  p95 ${n.p95 ?? '-'}  p99 ${n.p99 ?? '-'} ms  erros ${n.erros}${n.timeouts ? ` (timeouts ${n.timeouts})` : ''}  reuso ${n.reuso == null ? '-' : Math.round(n.reuso * 100) + '%'}`);
   L(`  HTTP/${row.http || '?'}  ${row.contentType || '?'}  ${row.bytes ?? '?'} B  compressao ${row.compressao || 'nao'}  cache ${row.cacheHeaders ? 'sim' : 'nao'}  ruido ±${row.ruidoMs} ms\n`);
 }
-await new Promise((r) => setTimeout(r, pid ? 2500 : 0)); // repouso depois da carga: memoria volta?
+await new Promise((r) => setTimeout(r, pid ? 1500 : 0)); // repouso depois da carga: memoria volta?
 sampler.parar();
 
 // ---------- recursos ----------
